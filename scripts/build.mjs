@@ -18,7 +18,7 @@ const json=JSON.stringify(data).replaceAll('<','\\u003c').replace(/"\/figures\/(
   const digest=hash(fs.readFileSync(path))
   return JSON.stringify(preview?path+'?v='+digest:path)
 })
-let html=read('src/public.html').replace('/*LAYOUT*/',()=>read('src/layout.js'))
+let html=read('src/public.html').replace('/*AUTHORS*/',()=>read('src/authors.js')).replace('/*LAYOUT*/',()=>read('src/layout.js'))
   .replace('__LAYOUT__',()=>safe(design)).replace('__ADMIN__','false').replace('__DATA__',()=>json)
 if(preview){
   html=html.replace('<title>', '<meta name="robots" content="noindex,nofollow"><title>')
@@ -39,14 +39,13 @@ console.log(preview?'preview':'official',hash(html))
  const notice=preview?(branch==='main'?'개편 브랜치가 없어 현재 공식 버전을 표시합니다. 이곳에서는 초안만 편집할 수 있습니다.':branch+'에 커밋하면 미리보기만 갱신됩니다.'):'main에 커밋하면 공식 홈페이지에 공개됩니다.'
  const raw=fs.readFileSync('content/site.json')
  const hash=createHash('sha1').update('blob '+raw.length+'\0').update(raw).digest('hex')
- const page=read('src/public.html').replace('/*LAYOUT*/',()=>read('src/layout.js')).replace('__ADMIN__','false')
+ const page=read('src/public.html').replace('/*AUTHORS*/',()=>read('src/authors.js')).replace('/*LAYOUT*/',()=>read('src/layout.js')).replace('__ADMIN__','false')
  const draft=read('admin/draft.js').replace('__SEED__',()=>safe({page,data:JSON.parse(raw),hash,preview,branch}))
  fs.mkdirSync('dist/admin')
  const render=s=>s.replaceAll('__LABEL__',label).replaceAll('__NOTICE__',notice).replaceAll('__TARGET__',branch)
- fs.writeFileSync('dist/admin/index.html',render(read('admin/home.html')))
- for(const file of ['index.html','content.html']){
-   const editor=render(read('admin/'+file)).replace('/*DRAFT*/',()=>draft)
-   for(const [,code] of editor.matchAll(/<script>([\s\S]*?)<\/script>/g))new Script(code)
-   fs.writeFileSync('dist/admin/'+(file==='index.html'?'visual.html':file),editor)
- }
+ const editor=render(read('admin/content.html')).replace('/*AUTHORS*/',()=>read('src/authors.js')).replace('/*DRAFT*/',()=>draft)
+ for(const [,code] of editor.matchAll(/<script>([\s\S]*?)<\/script>/g))new Script(code)
+ fs.writeFileSync('dist/admin/index.html',editor)
+ const redirect='<!doctype html><meta charset=utf-8><meta http-equiv="refresh" content="0;url=./"><a href="./">콘텐츠 관리</a>'
+ for(const file of ['content.html','visual.html'])fs.writeFileSync('dist/admin/'+file,redirect)
 }

@@ -179,10 +179,12 @@ function showPaper(index){
  dialog.showModal()
 }
 
+/*AUTHORS*/
+const isLabAuthor=labAuthorMatcher(data)
 function paper(row){
  const [year,title,journal,doi,authors,url]=row
  const names=authors.map(([n,f,c])=>{
- const label=['sunghwawoo','swoo'].includes(norm(n))?'<strong>'+n+'</strong>':n
+ const label=isLabAuthor(plain(n))?'<strong>'+n+'</strong>':n
  return '<span>'+label+(f?'<sup title="Equal contribution">†</sup>':'')+(c?'<sup title="Corresponding author">*</sup>':'')+'</span>'
  }).join(', ')
  return '<article class="paper citation" style="--heading:'+listing[0]+'px;--byline:'+listing[1]+'px;--ink:'+listing[2]+';--spacing:'+listing[3]+'px" data-entry="doi-'+encodeURIComponent(doi)+'"><div class=biblio><h3><button class=paperTitle aria-haspopup="dialog" data-paper="'+papers.indexOf(row)+'">'+title+'</button></h3><div class="authors">'+names+'</div><div class=source><i>'+journal+' · '+year+'</i><span class=identifier style="display:'+(listing[5]==='yes'?'inline':'none')+'">doi: '+doi+'</span></div></div></article>'
@@ -193,7 +195,7 @@ const content={
 home:'<div class=hero><section><small>Woo Lab &nbsp; / &nbsp; KENTECH</small><h1><span class=editablePart>'+h[0]+'</span> <em>'+h[1]+'</em></h1><p>'+h[2]+'</p>'+link('research','Explore our research')+'</section><canvas aria-label="Illustration of microbial cells"></canvas></div><div class=row><div><small>Lab openings</small><h2>Interested in joining Woo Lab?</h2><p>'+h[3]+'</p></div><a class=btn href="#join">Join us &nbsp; →</a></div>',
 team:'',
 research:'<small>Research / Lab focus</small><h1>'+r[0]+'</h1><p>'+r[1]+'</p><div class=map><div><small>Methodology</small>'+methods+'</div><svg viewBox="0 0 100 270" preserveAspectRatio="none" aria-hidden="true"><path d="M0 37 C54 37 40 152 78 152 M0 94 C54 94 40 152 78 152 M0 152 H95 M0 210 C54 210 40 152 78 152 M0 267 C54 267 40 152 78 152 M85 145 L96 152 85 159" stroke="#439e88" stroke-width="1.6" fill="none"/></svg><section class=use><small>Application</small><h2>'+r[2]+'</h2>'+uses.map(([t,b])=>'<div><b>'+t+'</b><span class=editablePart>'+b+'</span></div>').join('')+'<a class=link href="#publications">Related publications →</a></section></div>',
-publications:'<div class="pubHeading"><h1>Publications</h1></div><div class=yearChoices id=years role=group aria-label="Publication year"></div><div class=key><span><b>†</b> Equal contribution</span><span><b>*</b> Corresponding author</span></div><div id=results></div><div class=filters><div class=query><select id=scope aria-label="Search field"><option value=all>All</option><option value=title>Title</option><option value=author>Author</option><option value=journal>Journal</option></select><input type=search id=query aria-label="Search publications" placeholder="Search publications"><button id=clear>Clear</button></div></div>',
+publications:'<div class="pubHeading"><h1>Publications</h1></div><div class=yearChoices id=years role=group aria-label="Publication year"></div><div class=key><span><b>Bold</b> Woo Lab</span><span><b>†</b> Equal contribution</span><span><b>*</b> Corresponding author</span></div><div id=results></div><div class=filters><div class=query><select id=scope aria-label="Search field"><option value=all>All</option><option value=title>Title</option><option value=author>Author</option><option value=journal>Journal</option></select><input type=search id=query aria-label="Search publications" placeholder="Search publications"><button id=clear>Clear</button></div></div>',
 board:'',
 join:'<div lang=ko class=kr><small>Join us / Woo Lab</small><h1>연구실 지원 안내</h1><p>'+intro[0]+'</p>'+link('research','연구 주제')+' &nbsp; '+link('publications','논문 목록')+steps.map(([t,b])=>section(t,b)).join('')+'<a class=btn href="'+grad+'">대학원 홈페이지</a></div>'}
 const sections={
