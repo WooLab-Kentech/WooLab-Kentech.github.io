@@ -7,7 +7,7 @@
 1. 일반 수정은 [develop](https://github.com/WooLab-Kentech/WooLab-Kentech.github.io/tree/develop)에서 시작합니다. 큰 개편은 develop에서 feature/작업명 브랜치를 만듭니다.
 2. feature 브랜치는 빌드만 검사합니다. 검토 후 develop으로 병합하면 미리보기가 갱신됩니다. 미리보기는 공개 주소이며 활성 탭에서 20초마다 새 버전을 확인합니다.
 3. 공식 반영 요청이 있을 때만 develop에서 main으로 [변경 내역](https://github.com/WooLab-Kentech/WooLab-Kentech.github.io/compare/main...develop)을 검토한 뒤 병합합니다. 주요 버전은 병합 전에 VERSION을 올립니다. main 배포 작업에서 새 버전 태그를 생성하며 기존 태그는 유지합니다.
-4. GitHub Actions가 migration/woo-lab-v13에 배포 결과를 저장합니다. 이 브랜치는 기존 Pages 설정을 유지하기 위한 용도입니다. 입력 파일은 main과 develop에서 관리합니다.
+4. GitHub Actions가 main을 루트에, develop을 /preview/에 빌드하여 하나의 GitHub Pages 배포로 게시합니다. 배포 전용 브랜치는 사용하지 않습니다. Actions에서 Publish Woo Lab Pages를 main 기준으로 수동 실행하면 두 화면을 다시 배포합니다.
 
 ## 파일 안내
 
@@ -19,7 +19,8 @@
 |src/layout.js|배치와 표시 방식|
 |scripts/build.mjs|공식 또는 미리보기 페이지 생성|
 |scripts/refresh.js|미리보기 자동 갱신|
-|.github/workflows/site.yml|빌드 검사와 배포|
+|.github/workflows/site.yml|브랜치와 PR 빌드 검사|
+|.github/workflows/pages.yml|공식 및 미리보기 통합 배포, 버전 태그 생성|
 |VERSION|주요 버전 번호|
 
 Node.js 22 이상에서 `node scripts/build.mjs --preview` 또는 `node scripts/build.mjs`를 실행하고 dist/index.html을 확인합니다. 빌드할 때 dist가 교체됩니다.
