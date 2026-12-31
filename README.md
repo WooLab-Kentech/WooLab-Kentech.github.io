@@ -28,3 +28,11 @@ Node.js 22 이상에서 `node scripts/build.mjs --preview` 또는 `node scripts/
 ## 복구
 
 develop에서 복구 브랜치를 만든 뒤 예전 디자인만 가져오려면 `git restore --source=v0.1.0 -- src`를 사용합니다. content와 figures는 유지됩니다. 데이터 형식 호환성을 확인하고 미리보기 검토 후 공식 반영합니다. 전체 복구 시에는 원하는 커밋에서 콘텐츠와 그림도 함께 복원하고 새 커밋을 남깁니다.
+
+## 미리보기 편집기
+
+[화면 편집](https://woolab-kentech.github.io/preview/admin/) · [콘텐츠 관리](https://woolab-kentech.github.io/preview/admin/content.html)
+
+텍스트를 두 번 클릭하거나 원하는 위치로 끌어 보세요. 편집 화면을 전환하기 전에 초안을 저장합니다. 이 브라우저의 저장 공간만 사용하며 다른 사람이 볼 수 없습니다. 공유 PC에서는 작업 후 초안을 지워 주세요.
+
+GitHub 반영을 누른 뒤 변경 내용을 복사합니다. GitHub 열기를 누르고 파일 편집 영역에서 전체 선택 후 붙여넣고 develop에 커밋합니다. 승인된 계정만 저장할 수 있습니다. 저장소와 미리보기는 공개됩니다. 다른 사람이 콘텐츠를 변경했다면 덮어쓰지 말고 먼저 초안을 다운로드하세요. 자동 배포 후 새로고침해 확인합니다. 다운로드한 site.json에는 이미지와 배치 정보가 포함됩니다.
