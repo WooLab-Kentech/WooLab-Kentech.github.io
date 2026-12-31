@@ -1,0 +1,75 @@
+name: Woo Lab website
+on:
+  push:
+    branches: [main, develop, 'feature/**']
+  pull_request:
+    branches: [main, develop]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: node scripts/build.mjs && node scripts/build.mjs --preview
+  publish:
+    needs: build
+    if: github.event_name != 'pull_request' && (github.ref == 'refs/heads/develop' || github.ref == 'refs/heads/main')
+    runs-on: ubuntu-latest
+    concurrency:
+      group: woolab-pages
+      cancel-in-progress: false
+    permissions:
+      contents: write
+      pages: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Build selected channel
+        run: |
+          if [[ "$GITHUB_REF_NAME" == develop ]]; then
+            node scripts/build.mjs --preview
+          else
+            node scripts/build.mjs
+          fi
+      - uses: actions/checkout@v4
+        with:
+          ref: migration/woo-lab-v13
+          path: published
+      - name: Sync only the selected channel
+        working-directory: published
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          current=$(git ls-remote origin "$GITHUB_REF" | cut -f1)
+          [[ "$current" == "$GITHUB_SHA" ]] || exit 0
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          if [[ "$GITHUB_REF_NAME" == develop ]]; then
+            mkdir -p preview
+            rsync -a --delete ../dist/ preview/
+            git add -A -- preview
+          else
+            cp ../dist/index.html .
+            rsync -a --delete ../dist/figures/ figures/
+            git add -A -- index.html figures
+          fi
+          if ! git diff --cached --quiet; then
+            git commit -m "Publish $GITHUB_REF_NAME from $GITHUB_SHA"
+            git push origin HEAD:refs/heads/migration/woo-lab-v13
+          fi
+          if [[ "$GITHUB_REF_NAME" == main ]]; then
+            version=$(cat ../VERSION)
+            [[ "$version" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]
+            if ! git ls-remote --exit-code --tags origin "refs/tags/$version" >/dev/null; then
+              git fetch origin main
+              git tag "$version" "$GITHUB_SHA"
+              git push origin "refs/tags/$version"
+            fi
+          fi
+          gh api --method POST "repos/$GITHUB_REPOSITORY/pages/builds"
