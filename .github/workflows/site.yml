@@ -14,3 +14,4 @@ jobs:
         with:
           persist-credentials: false
       - run: node scripts/build.mjs && node tests/admin.mjs && node scripts/build.mjs --preview && node tests/admin.mjs
+      - run: node tests/supabase.mjs && WOOLAB_AUTH_TEST=1 node scripts/build.mjs && node tests/admin.mjs

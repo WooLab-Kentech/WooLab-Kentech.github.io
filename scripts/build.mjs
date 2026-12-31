@@ -40,10 +40,20 @@ console.log(preview?'preview':'official',hash(html))
  const raw=fs.readFileSync('content/site.json')
  const hash=createHash('sha1').update('blob '+raw.length+'\0').update(raw).digest('hex')
  const page=read('src/public.html').replace('/*AUTHORS*/',()=>read('src/authors.js')).replace('/*LAYOUT*/',()=>read('src/layout.js')).replace('__ADMIN__','false')
- const draft=read('admin/draft.js').replace('__SEED__',()=>safe({page,data:JSON.parse(raw),hash,preview,branch}))
+ const auth=JSON.parse(read('supabase/public.json'))
+ const useGoogle=!!auth||process.env.WOOLAB_AUTH_TEST==='1'
+ if(auth&&(!/^https:\/\/[a-z0-9]+\.supabase\.co$/.test(auth.url)||!/^sb_publishable_[a-zA-Z0-9_-]+$/.test(auth.key)||Object.keys(auth).length!==2))throw Error('Only public Supabase URL and publishable key are allowed')
+ let client=read('admin/draft.js'),template=read('admin/content.html')
+ if(useGoogle){
+   client=client.split('async function start()')[0].replace(/^const (root|resource)=.*$/gm,'')+read('admin/google.js')
+   template=template.replace(/<div id=gate>[\s\S]*?(?=<div id=app)/,()=>read('admin/google.html'))
+     .replace(/<a hidden id=access[^>]*>.*?<\/a>/,'<button hidden id=access>권한 관리</button>')
+     .replace('<script>',()=>read('admin/roles.html')+'<script>')
+ }
+ const draft=client.replace('__SEED__',()=>safe({page,data:JSON.parse(raw),hash,preview,branch,auth}))
  fs.mkdirSync('dist/admin')
  const render=s=>s.replaceAll('__LABEL__',label).replaceAll('__NOTICE__',notice).replaceAll('__TARGET__',branch)
- const editor=render(read('admin/content.html')).replace('/*AUTHORS*/',()=>read('src/authors.js')).replace('/*DRAFT*/',()=>draft)
+ const editor=render(template).replace('/*AUTHORS*/',()=>read('src/authors.js')).replace('/*DRAFT*/',()=>draft)
  for(const [,code] of editor.matchAll(/<script>([\s\S]*?)<\/script>/g))new Script(code)
  fs.writeFileSync('dist/admin/index.html',editor)
  const redirect='<!doctype html><meta charset=utf-8><meta http-equiv="refresh" content="0;url=./"><a href="./">콘텐츠 관리</a>'

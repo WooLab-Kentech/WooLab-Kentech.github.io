@@ -1,0 +1,2 @@
+[functions.woolab-admin]
+verify_jwt = true
