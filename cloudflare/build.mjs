@@ -1,0 +1,16 @@
+import fs from 'node:fs'
+import {Script} from 'node:vm'
+const read=p=>fs.readFileSync(p,'utf8')
+const authors=read('src/authors.js')
+const page=read('src/public.html').replace('/*AUTHORS*/',()=>authors).replace('/*LAYOUT*/',()=>read('src/layout.js')).replace('__ADMIN__','false').replaceAll('href="./admin/"','href="https://woolab-kentech.github.io/admin/"')
+const client=read('admin/draft.js').split('async function start()')[0].replace(/^const (root|resource)=.*$/gm,'').replaceAll('../figures/','https://woolab-kentech.github.io/figures/')+read('cloudflare/client.js')
+const editor=read('admin/content.html').replace(/<div id=gate>[\s\S]*?<div id=app/,'<div id=app')
+ .replaceAll('__LABEL__','공식 홈페이지').replaceAll('__TARGET__','main')
+ .replace('https://github.com/WooLab-Kentech/WooLab-Kentech.github.io/settings/access','https://one.dash.cloudflare.com/')
+ .replace("f[0]='..'+f[0]","f[0]='https://woolab-kentech.github.io'+f[0]")
+ .replace("f[0].startsWith('../figures/')","f[0].startsWith('https://woolab-kentech.github.io/figures/')").replace('f[0]=f[0].slice(2)','f[0]=new URL(f[0]).pathname')
+ .replace('/*AUTHORS*/',()=>authors).replace('/*DRAFT*/',()=>client)
+if(editor.includes('github_pat_')||!editor.includes('__SEED__'))throw Error('Unexpected editor template')
+new Script(editor.slice(editor.indexOf('<script>')+8,editor.lastIndexOf('</script>')))
+fs.mkdirSync('cloudflare/out',{recursive:true})
+fs.writeFileSync('cloudflare/out/index.mjs','const PAGE='+JSON.stringify(page)+',EDITOR='+JSON.stringify(editor)+';\n'+read('cloudflare/worker.mjs'))
