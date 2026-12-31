@@ -1,0 +1,801 @@
+{
+  "home": [
+    [
+      "Engineering microbes for",
+      "sustainable bioproduction.",
+      "We study how microbes adapt to new sources of carbon and use what we learn to turn plant and marine biomass into fuels and chemicals.",
+      "We are preparing to open at KENTECH in February 2027. Positions and dates will be announced here."
+    ]
+  ],
+  "members": [],
+  "pi": [
+    [
+      "Sunghwa Woo, Ph.D.",
+      "Incoming Assistant Professor · KENTECH · February 2027",
+      "Postdoctoral Researcher, Systems Biology Research Group · 2023–2026",
+      "B.S. and Ph.D. in Chemical Engineering · Ph.D. awarded in 2023",
+      ""
+    ]
+  ],
+  "papers": [
+    [
+      "2026",
+      "Simultaneous optimization of lignocellulosic sugar catabolism via systematic laboratory evolution under complex selection pressure",
+      "Nature Communications",
+      "10.1038/s41467-026-75974-x",
+      [
+        [
+          "Sunghwa Woo",
+          true,
+          false
+        ],
+        [
+          "Hyun Gyu Lim",
+          true,
+          false
+        ],
+        [
+          "Brenna Norton-Baker",
+          false,
+          false
+        ],
+        [
+          "Torrey M. Lind",
+          false,
+          false
+        ],
+        [
+          "Nathan E. Gladden",
+          false,
+          false
+        ],
+        [
+          "Yan Chen",
+          false,
+          false
+        ],
+        [
+          "Ciara de Venecia",
+          false,
+          false
+        ],
+        [
+          "Thomas Eng",
+          false,
+          false
+        ],
+        [
+          "Christopher W. Johnson",
+          false,
+          false
+        ],
+        [
+          "Aindrila Mukhopadhyay",
+          false,
+          false
+        ],
+        [
+          "Christopher J. Petzold",
+          false,
+          false
+        ],
+        [
+          "Adam M. Guss",
+          false,
+          false
+        ],
+        [
+          "Gregg T. Beckham",
+          false,
+          false
+        ],
+        [
+          "Adam M. Feist",
+          false,
+          true
+        ]
+      ],
+      "",
+      "Efficient co-utilization of hexose and pentose sugars from lignocellulose is essential for microbial bioconversion, yet engineered catabolic pathways can be unstable or suboptimal in complex resource environments. Here, we use a Pseudomonas putida strain engineered to catabolize xylose and arabinose to examine how resource abundance, temporal availability, and subculturing shape evolutionary outcomes. Using an automated adaptive laboratory evolution (ALE) platform, we evolve the strain under simple single-substrate and complex multi-substrate selection pressures. These environments drive divergence between catabolic specialists and generalists. Weak or absent selection for xylose frequently leads to loss of xylose catabolism, whereas carbon-limited mixed-sugar environments promote stable retention and coordinated optimization of multiple catabolic pathways, enhancing growth and substrate utilization. Genomic, proteomic, and biochemical analyses show that pathway-specific fitness costs determine evolutionary stability. A generalist clone also shows improved indigoidine production from mixed sugars relative to the parental strain. Together, these findings show how resource dynamics shape fitness landscapes that govern catabolic specialization, generalization, evolutionary trade-offs, and engineering of bioconversion.",
+      [
+        [
+          "/figures/12-1.webp",
+          "Figure 1"
+        ],
+        [
+          "/figures/12-2.webp",
+          "Figure 2"
+        ],
+        [
+          "/figures/12-3.webp",
+          "Figure 3"
+        ],
+        [
+          "/figures/12-4.webp",
+          "Figure 4"
+        ],
+        [
+          "/figures/12-5.webp",
+          "Figure 5"
+        ]
+      ]
+    ],
+    [
+      "2026",
+      "Advancing specialized biofoundries via automated adaptive laboratory evolution",
+      "Current Opinion in Biotechnology",
+      "10.1016/j.copbio.2026.103496",
+      [
+        [
+          "Adam M. Feist",
+          true,
+          true
+        ],
+        [
+          "Sunghwa Woo",
+          true,
+          false
+        ]
+      ],
+      "",
+      "Adaptive laboratory evolution (ALE) is a powerful strategy for improving microbial phenotypes by harnessing natural selection under defined environmental conditions. Through applying selection regimes, beneficial mutations accumulate, enabling the generation of strains with enhanced properties. However, conventional ALE is labor-intensive and difficult to scale, limiting reproducibility and broader discovery of evolutionary principles. Recent advances in robotics, automation, and computational infrastructure are transforming ALE into a scalable, data-rich experimental paradigm. Automated platforms enable standardized and complex protocols, realtime monitoring, and highly parallel evolution campaigns, improving consistency while generating longitudinal datasets that reveal convergent adaptive mechanisms. Here, we discuss the role of specialized biofoundries in advancing automated ALE and enabling large-scale evolutionary engineering. We review major automated ALE formats and outline key design principles for effective ALE biofoundries, highlighting how automated ALE can support autonomous experimentation and AI-guided strain engineering.",
+      [
+        [
+          "/figures/11-1.webp",
+          "Figure 1"
+        ],
+        [
+          "/figures/11-2.webp",
+          "Figure 2"
+        ]
+      ]
+    ],
+    [
+      "2025",
+      "Recent Advances in Alginate Lyase Engineering for Efficient Conversion of Alginate to Value-Added Products",
+      "Microbial Biotechnology",
+      "10.1111/1751-7915.70150",
+      [
+        [
+          "Hyo Jeong Shin",
+          true,
+          false
+        ],
+        [
+          "Jo Hyun Moon",
+          true,
+          false
+        ],
+        [
+          "Sunghwa Woo",
+          false,
+          false
+        ],
+        [
+          "Chung Won Lee",
+          false,
+          false
+        ],
+        [
+          "Gyoo Yeol Jung",
+          false,
+          true
+        ],
+        [
+          "Hyun Gyu Lim",
+          false,
+          true
+        ]
+      ],
+      "",
+      "",
+      []
+    ],
+    [
+      "2024",
+      "Generation of a Vibrio-based platform for efficient conversion of raffinose through Adaptive Laboratory Evolution on a solid medium",
+      "Metabolic Engineering",
+      "10.1016/j.ymben.2024.11.001",
+      [
+        [
+          "Sunghwa Woo",
+          true,
+          false
+        ],
+        [
+          "Yong Hee Han",
+          true,
+          false
+        ],
+        [
+          "Hye Kyung Lee",
+          true,
+          false
+        ],
+        [
+          "Dongyeop Baek",
+          true,
+          false
+        ],
+        [
+          "Myung Hyun Noh",
+          false,
+          false
+        ],
+        [
+          "Sukjae Han",
+          false,
+          false
+        ],
+        [
+          "Hyun Gyu Lim",
+          false,
+          false
+        ],
+        [
+          "Gyoo Yeol Jung",
+          false,
+          true
+        ],
+        [
+          "Sang Woo Seo",
+          false,
+          true
+        ]
+      ],
+      "",
+      "Raffinose, a trisaccharide abundantly found in soybeans, is a potential alternative carbon source for biorefineries. Nevertheless, residual intermediate di- or monosaccharides and low catabolic efficiency limit raffinose use through conventional microbial hosts. This study presents a Vibrio-based platform to convert raffinose efficiently. Vibrio sp. dhg was selected as the starting strain for the Adaptive Laboratory Evolution (ALE) strategy to leverage its significantly higher metabolic efficiency. We conducted ALE on a solid minimal medium supplemented with raffinose to prevent the enrichment of undesired phenotypes due to the shared effect of extracellular raffinose hydrolysis among multiple strains. As a result, we generated the VRA10 strain that efficiently utilizes raffinose without leaving behind degraded di- or monosaccharides, achieving a notable growth rate (0.40 h−1) and raffinose consumption rate (1.2 g/gdcw/h). Whole genome sequencing and reverse engineering identified that a missense mutation in the melB gene (encoding a melibiose/raffinose:sodium symporter) and the deletion of the two galR genes (encoding transcriptional repressors for galactose catabolism) facilitated rapid raffinose utiliza­ tion. The further engineered strain produced 6.2 g/L of citramalate from 20 g/L of raffinose. This study will pave the way for the efficient utilization of diverse raffinose-rich byproducts and the expansion of alternative carbon streams in biorefinery applications.",
+      [
+        [
+          "/figures/9-1.webp",
+          "Figure 1"
+        ],
+        [
+          "/figures/9-2.webp",
+          "Figure 2"
+        ],
+        [
+          "/figures/9-3.webp",
+          "Figure 3"
+        ],
+        [
+          "/figures/9-4.webp",
+          "Figure 4"
+        ]
+      ]
+    ],
+    [
+      "2024",
+      "Direct Itaconate Production from Brown Macroalgae Using Engineered Vibrio sp. dhg",
+      "Journal of Agricultural and Food Chemistry",
+      "10.1021/acs.jafc.4c04138",
+      [
+        [
+          "Jo Hyun Moon",
+          true,
+          false
+        ],
+        [
+          "Sunghwa Woo",
+          true,
+          false
+        ],
+        [
+          "Hyo Jeong Shin",
+          false,
+          false
+        ],
+        [
+          "Hye Kyung Lee",
+          false,
+          false
+        ],
+        [
+          "Gyoo Yeol Jung",
+          false,
+          true
+        ],
+        [
+          "Hyun Gyu Lim",
+          false,
+          true
+        ]
+      ],
+      "",
+      "Itaconate is a promising platform chemical with broad applicability, including the synthesis of poly(methyl methacrylate). Most studies on microbial itaconate production entail the use of crop-based feedstock, which imposes constraints due to its limited supply. Brown macroalgae have recently gained attention as next-generation biomass owing to their high biomass productivity and carbohydrate content and amenability to mass production. Therefore, the use of macroalgae for itaconate production warrants exploration. In this study, the direct production of itaconate from brown macroalgae was demonstrated using engineered Vibrio sp. dhg, which has emerged as an efficient platform host for brown macroalgal biorefineries. Specifically, to enhance production, cis-aconitate decarboxylase (Cad) from Aspergillus terreus was heterologously expressed and isocitrate dehydrogenase (icd) was deleted. Notably, the resulting strain, VIC, achieved itaconate titers of 2.5 and 1.5 g/L from a mixture of alginate and mannitol (10 g/L of each) and 40 g/L of raw Saccharina japonica (S. japonica), respectively. Overall, this study highlights the utility of brown macroalgae as feedstock, as well as that of Vibrio sp. dhg as a platform strain for improving itaconate bioproduction.",
+      [
+        [
+          "/figures/8-1.webp",
+          "Figure 1"
+        ],
+        [
+          "/figures/8-2.webp",
+          "Figure 2"
+        ],
+        [
+          "/figures/8-3.webp",
+          "Figure 3"
+        ],
+        [
+          "/figures/8-4.webp",
+          "Figure 4"
+        ]
+      ]
+    ],
+    [
+      "2024",
+      "Direct and robust citramalate production from brown macroalgae using fast-growing Vibrio sp. dhg",
+      "Bioresource Technology",
+      "10.1016/j.biortech.2024.130304",
+      [
+        [
+          "Hye Kyung Lee",
+          true,
+          false
+        ],
+        [
+          "Sunghwa Woo",
+          true,
+          false
+        ],
+        [
+          "Dongyeop Baek",
+          false,
+          false
+        ],
+        [
+          "Myeongwon Min",
+          false,
+          false
+        ],
+        [
+          "Gyoo Yeol Jung",
+          false,
+          true
+        ],
+        [
+          "Hyun Gyu Lim",
+          false,
+          true
+        ]
+      ],
+      "",
+      "Brown macroalgae is a promising feedstock for biorefinery owing to its high biomass productivity and contents of carbohydrates such as alginate and mannitol. However, the limited availability of microbial platforms efficiently catabolizing the brown macroalgae sugars has restricted its utilization. In this study, the direct production of citramalate, an important industrial compound, was demonstrated from brown macroalgae by utilizing Vibrio sp. dhg, which has a remarkably efficient catabolism of alginate and mannitol. Specifically, citramalate synthase from Methanocaldococcus jannaschii was synthetically expressed, and competing pathways were removed to maximally redirect the carbon flux toward citramalate production. Notably, a resulting strain, VXHC, produced citramalate up to 9.8 g/L from a 20 g/L mixture of alginate and mannitol regardless of their ratios. Citramalate was robustly produced even when diverse brown macroalgae were provided directly. Collectively, this study showcased the high potential of brown macroalgae biorefinery using Vibrio sp. dhg.",
+      [
+        [
+          "/figures/7-1.webp",
+          "Figure 1"
+        ],
+        [
+          "/figures/7-2.webp",
+          "Figure 2"
+        ],
+        [
+          "/figures/7-3.webp",
+          "Figure 3"
+        ],
+        [
+          "/figures/7-4.webp",
+          "Figure 4"
+        ]
+      ]
+    ],
+    [
+      "2022",
+      "A Vibrio-based microbial platform for accelerated lignocellulosic sugar conversion",
+      "Biotechnology for Biofuels and Bioproducts",
+      "10.1186/s13068-022-02157-3",
+      [
+        [
+          "Sunghwa Woo",
+          true,
+          false
+        ],
+        [
+          "Hyun Gyu Lim",
+          true,
+          false
+        ],
+        [
+          "Yong Hee Han",
+          true,
+          false
+        ],
+        [
+          "Sungwoo Park",
+          false,
+          false
+        ],
+        [
+          "Myung Hyun Noh",
+          false,
+          false
+        ],
+        [
+          "Dongyeop Baek",
+          false,
+          false
+        ],
+        [
+          "Jo Hyun Moon",
+          false,
+          false
+        ],
+        [
+          "Sang Woo Seo",
+          false,
+          true
+        ],
+        [
+          "Gyoo Yeol Jung",
+          false,
+          true
+        ]
+      ],
+      "",
+      "Background: Owing to increasing concerns about climate change and the depletion of fossil fuels, the development of efficient microbial processes for biochemical production from lignocellulosic biomass has been a key issue. Because process efficiency is greatly affected by the inherent metabolic activities of host microorganisms, it is essential to utilize a microorganism that can rapidly convert biomass-derived sugars. Here, we report a novel Vibrio-based microbial platform that can rapidly and simultaneously consume three major lignocellulosic sugars (i.e., glucose, xylose, and arabinose) faster than any previously reported microorganisms. Results: The xylose isomerase pathway was constructed in Vibrio sp. dhg, which naturally displays high metabolic activities on glucose and arabinose but lacks xylose catabolism. Subsequent adaptive laboratory evolution significantly improved xylose catabolism of initial strain and led to unprecedently high growth and sugar uptake rate (0.67 ­h−1 and 2.15 g ­gdry cell weight −1 ­h−1, respectively). Furthermore, we achieved co-consumption of the three sugars by deletion of PtsG and introduction of GalP. We validated its superior performance and applicability by demonstrating efficient lactate production with high productivity (1.15 g/L/h) and titer (83 g/L). Conclusions: In this study, we developed a Vibrio-based microbial platform with rapid and simultaneous utilization of the three major sugars from lignocellulosic biomass by applying an integrated approach of rational and evolutionary engineering. We believe that the developed strain can be broadly utilized to accelerate the production of diverse biochemicals from lignocellulosic biomass.",
+      [
+        [
+          "/figures/4-1.webp",
+          "Figure 1"
+        ],
+        [
+          "/figures/4-2.webp",
+          "Figure 2"
+        ],
+        [
+          "/figures/4-3.webp",
+          "Figure 3"
+        ],
+        [
+          "/figures/4-4.webp",
+          "Figure 4"
+        ]
+      ]
+    ],
+    [
+      "2019",
+      "Vibrio sp. dhg as a platform for the biorefinery of brown macroalgae",
+      "Nature Communications",
+      "10.1038/s41467-019-10371-1",
+      [
+        [
+          "Hyun Gyu Lim",
+          true,
+          false
+        ],
+        [
+          "Dong Hun Kwak",
+          true,
+          false
+        ],
+        [
+          "Sungwoo Park",
+          true,
+          false
+        ],
+        [
+          "Sunghwa Woo",
+          true,
+          false
+        ],
+        [
+          "Jae-Seong Yang",
+          false,
+          false
+        ],
+        [
+          "Chae Won Kang",
+          false,
+          false
+        ],
+        [
+          "Beomhee Kim",
+          false,
+          false
+        ],
+        [
+          "Myung Hyun Noh",
+          false,
+          false
+        ],
+        [
+          "Sang Woo Seo",
+          false,
+          true
+        ],
+        [
+          "Gyoo Yeol Jung",
+          false,
+          true
+        ]
+      ],
+      "",
+      "Although brown macroalgae holds potential as an alternative feedstock, its utilization by conventional microbial platforms has been limited due to the inability to metabolize one of the principal sugars, alginate. Here, we isolate Vibrio sp. dhg, a fast-growing bacterium that can efficiently assimilate alginate. Based on systematic characterization of the genomic information of Vibrio sp. dhg, we establish a genetic toolbox for its engineering. We also demonstrate its ability to rapidly produce ethanol, 2,3-butanediol, and lycopene from brown macroalgae sugar mixture with high productivities and yields. Collectively, Vibrio sp. dhg can be used as a platform for the efficient conversion of brown macroalgae sugars into diverse value-added biochemicals.",
+      [
+        [
+          "/figures/2-1.webp",
+          "Figure 1"
+        ],
+        [
+          "/figures/2-2.webp",
+          "Figure 2"
+        ],
+        [
+          "/figures/2-3.webp",
+          "Figure 3"
+        ],
+        [
+          "/figures/2-4.webp",
+          "Figure 4"
+        ]
+      ]
+    ],
+    [
+      "2023",
+      "Indole-3-acetic Acid Production from Alginate by Vibrio sp. dhg: Physiology and Characteristics",
+      "Biotechnology and Bioprocess Engineering",
+      "10.1007/s12257-023-0056-x",
+      [
+        [
+          "Hyo Jeong Shin",
+          false,
+          false
+        ],
+        [
+          "Sunghwa Woo",
+          false,
+          false
+        ],
+        [
+          "Gyoo Yeol Jung",
+          false,
+          true
+        ],
+        [
+          "Jong Moon Park",
+          false,
+          true
+        ]
+      ],
+      "",
+      "",
+      []
+    ],
+    [
+      "2022",
+      "Recent Advances in the Utilization of Brown Macroalgae as Feedstock for Microbial Biorefinery",
+      "Biotechnology and Bioprocess Engineering",
+      "10.1007/s12257-022-0301-8",
+      [
+        [
+          "Sunghwa Woo",
+          true,
+          false
+        ],
+        [
+          "Jo Hyun Moon",
+          true,
+          false
+        ],
+        [
+          "Junyeong Sung",
+          false,
+          false
+        ],
+        [
+          "Dongyeop Baek",
+          false,
+          false
+        ],
+        [
+          "Yang Jun Shon",
+          false,
+          false
+        ],
+        [
+          "Gyoo Yeol Jung",
+          false,
+          true
+        ]
+      ],
+      "",
+      "A stable and economical supply of biomass is essential for meeting the increasing demand for bioproducts. In this regard, numerous studies on the utilization of macroalgal biomass as feedstock are in progress to exploit its high productivity, high carbohydrate content, low cost, and easy pretreatment. Macroalgal biomass is classified as green, red, and brown depending on the color of its photosynthetic pigments and chlorophyll. Owing to considerable differences in ecology, habitat, and carbohydrate composition, it is necessary to study each macroalgae type as a separate and distinct biomass feedstock. Among them, the utilization of brown macroalgae as a feedstock is expected to not only reduce process costs but also alleviate environmental pollution. Therefore, in this review, we provide a comprehensive and detailed summary of recent advances in the microbial bioconversion of brown macroalgae. Brown macroalgal carbohydrates primarily comprise mannitol, laminarin, alginate, and fucoidan, which require different hydrolases or catabolic enzymes for microbial bioconversion. Therefore, depending on the carbohydrate type, relevant papers were identified and summarized. Given the numerous reports on the successful and efficient utilization of alginate, which is the most abundant carbohydrate in brown macroalgae, we reasoned that the potential of brown macroalgaebased biorefinery is relatively high. Moreover, follow-up studies can contribute to enhance the economic feasibility and commercialization of brown macroalgae-based biorefinery products.",
+      [
+        [
+          "/figures/5-1.webp",
+          "Figure 1"
+        ],
+        [
+          "/figures/5-2.webp",
+          "Figure 2"
+        ]
+      ]
+    ],
+    [
+      "2019",
+      "Enhanced Lycopene Production in Escherichia coli by Expression of Two MEP Pathway Enzymes from Vibrio sp. Dhg",
+      "Catalysts",
+      "10.3390/catal9121003",
+      [
+        [
+          "Min Jae Kim",
+          true,
+          false
+        ],
+        [
+          "Myung Hyun Noh",
+          true,
+          false
+        ],
+        [
+          "Sunghwa Woo",
+          false,
+          false
+        ],
+        [
+          "Hyun Gyu Lim",
+          false,
+          true
+        ],
+        [
+          "Gyoo Yeol Jung",
+          false,
+          true
+        ]
+      ],
+      "",
+      "",
+      []
+    ],
+    [
+      "2018",
+      "Production of itaconic acid from acetate by engineering acid-tolerant Escherichia coli W",
+      "Biotechnology and Bioengineering",
+      "10.1002/bit.26508",
+      [
+        [
+          "Myung Hyun Noh",
+          true,
+          false
+        ],
+        [
+          "Hyun Gyu Lim",
+          true,
+          false
+        ],
+        [
+          "Sung Hwa Woo",
+          false,
+          false
+        ],
+        [
+          "Jinyi Song",
+          false,
+          false
+        ],
+        [
+          "Gyoo Yeol Jung",
+          false,
+          true
+        ]
+      ],
+      "",
+      "",
+      []
+    ]
+  ],
+  "news": [
+    [
+      "2026-11",
+      "Poster",
+      "JBEI Annual Meeting, Napa",
+      "Chitin utilization in Vibrio natriegens through adaptive laboratory evolution.",
+      ""
+    ],
+    [
+      "2026-07",
+      "Paper",
+      "Simultaneous optimization of lignocellulosic sugar catabolism via systematic laboratory evolution under complex selection pressure",
+      "Nature Communications",
+      "https://doi.org/10.1038/s41467-026-75974-x"
+    ],
+    [
+      "2026-04",
+      "Paper",
+      "Advancing specialized biofoundries via automated adaptive laboratory evolution",
+      "Current Opinion in Biotechnology",
+      "https://doi.org/10.1016/j.copbio.2026.103496"
+    ]
+  ],
+  "gallery": [],
+  "research": [
+    [
+      "From biomass to bioproducts",
+      "We combine five approaches to study how microbes adapt to renewable carbon sources and turn them into fuels and chemicals.",
+      "Microbial bioproduction"
+    ]
+  ],
+  "methods": [
+    [
+      "Synthetic biology",
+      "We study how genetic control systems coordinate the enzymes that carry carbon through a cell."
+    ],
+    [
+      "Systems biology",
+      "We combine genome and protein measurements to understand why cells with similar genes can behave differently."
+    ],
+    [
+      "Metabolic engineering",
+      "Plant biomass contains several sugars. We study how cells divide their resources among these sugars and how that shapes product yield."
+    ],
+    [
+      "Evolutionary engineering",
+      "We follow microbial populations over time to learn which adaptations recur and which depend on a population’s history."
+    ],
+    [
+      "Laboratory automation",
+      "Automated cultivation lets us compare many populations over time and relate their growth histories to changes in metabolism."
+    ]
+  ],
+  "uses": [
+    [
+      "Marine biomass",
+      "Turning brown seaweed into citramalate and itaconate"
+    ],
+    [
+      "Plant biomass",
+      "Using mixed sugars from plant residues for microbial production"
+    ]
+  ],
+  "join": [
+    [
+      "2027년 2월 한국에너지공과대학교에서 연구실을 시작할 예정입니다. 대학원생과 학부 인턴의 모집 일정, 인원, 문의 이메일은 확정되는 대로 이곳에 안내하겠습니다."
+    ]
+  ],
+  "steps": [
+    [
+      "지원하기 전에",
+      "관심 있는 연구 주제와 논문을 살펴보고 직접 풀어 보고 싶은 질문을 하나 골라 보세요."
+    ],
+    [
+      "01　관심 과정 선택하기",
+      "대학원 진학을 생각한다면 희망 학위 과정과 입학 시기, 연구하고 싶은 주제를 정리해 보세요.\n학부 인턴십에 관심이 있다면 참여 가능한 기간과 주당 시간, 연구실에서 배우고 싶은 내용을 생각해 보세요."
+    ],
+    [
+      "02　이메일로 문의하기",
+      "연락처가 공개되면 이름과 소속, 희망 과정, 시작 가능한 시기를 적어 보내 주세요. 관심을 갖게 된 계기와 관련 수업이나 프로젝트 경험을 간단히 소개해 주시면 대화에 도움이 됩니다.\n\n메일 제목 예시　[대학원 진학 문의] 2027년 가을학기 석사과정 희망 – 홍길동"
+    ],
+    [
+      "03　면담 준비하기",
+      "면담 일정이 정해지면 관심 있는 연구 질문과 함께 지도 방식, 연구실 생활, 진로에 관해 궁금한 점을 준비해 오세요. 대학원 입학 일정과 제출 서류는 학교의 공식 모집 요강을 확인해 주세요."
+    ]
+  ],
+  "contact": [
+    [
+      "",
+      "",
+      "21 Kentech-gil, Naju, 58330, Republic of Korea",
+      "https://scholar.google.co.kr/citations?user=mppbQDIAAAAJ&hl=ko",
+      "https://gs.kentech.ac.kr/"
+    ]
+  ],
+  "templates": [
+    [
+      "20",
+      "16",
+      "#153739",
+      "20",
+      "left",
+      "yes"
+    ],
+    [
+      "25",
+      "16",
+      "#153739",
+      "45",
+      "5",
+      "left"
+    ]
+  ]
+}

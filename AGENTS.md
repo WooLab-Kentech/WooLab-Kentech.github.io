@@ -1,0 +1,1 @@
+Use develop for routine changes. Start substantial changes on feature/* from develop. Run node scripts/build.mjs and node scripts/build.mjs --preview. Verify the live preview after integration into develop. Publish to main only on explicit user request. Keep existing version tags immutable. The migration/woo-lab-v13 branch is generated deployment output.
