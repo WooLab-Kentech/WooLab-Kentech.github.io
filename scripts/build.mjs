@@ -32,15 +32,21 @@ fs.cpSync('figures','dist/figures',{recursive:true})
 fs.writeFileSync('dist/index.html',html)
 console.log(preview?'preview':'official',hash(html))
 
-if(preview){
+{
+ const branch=preview?(process.env.PREVIEW_BRANCH||'main'):'main'
+ if(!/^(main|preview-v[0-9]+\.[0-9]+(?:\.[0-9]+)?)$/.test(branch))throw Error('Unexpected branch')
+ const label=preview?'미리보기':'공식 홈페이지'
+ const notice=preview?(branch==='main'?'개편 브랜치가 없어 현재 공식 버전을 표시합니다. 이곳에서는 초안만 편집할 수 있습니다.':branch+'에 커밋하면 미리보기만 갱신됩니다.'):'main에 커밋하면 공식 홈페이지에 공개됩니다.'
  const raw=fs.readFileSync('content/site.json')
  const hash=createHash('sha1').update('blob '+raw.length+'\0').update(raw).digest('hex')
  const page=read('src/public.html').replace('/*LAYOUT*/',()=>read('src/layout.js')).replace('__ADMIN__','false')
- const draft=read('admin/draft.js').replace('__SEED__',()=>safe({page,data:JSON.parse(raw),hash}))
+ const draft=read('admin/draft.js').replace('__SEED__',()=>safe({page,data:JSON.parse(raw),hash,preview,branch}))
  fs.mkdirSync('dist/admin')
+ const render=s=>s.replaceAll('__LABEL__',label).replaceAll('__NOTICE__',notice).replaceAll('__TARGET__',branch)
+ fs.writeFileSync('dist/admin/index.html',render(read('admin/home.html')))
  for(const file of ['index.html','content.html']){
-   const editor=read('admin/'+file).replace('/*DRAFT*/',()=>draft)
+   const editor=render(read('admin/'+file)).replace('/*DRAFT*/',()=>draft)
    for(const [,code] of editor.matchAll(/<script>([\s\S]*?)<\/script>/g))new Script(code)
-   fs.writeFileSync('dist/admin/'+file,editor)
+   fs.writeFileSync('dist/admin/'+(file==='index.html'?'visual.html':file),editor)
  }
 }

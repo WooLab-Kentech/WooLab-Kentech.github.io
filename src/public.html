@@ -101,7 +101,7 @@ body:has(#publicationDialog[open]){overflow:hidden}
 </style>
 <header><a class=brand href="#home"><svg viewBox="0 0 44 40" fill="none" stroke="#008372" stroke-width="7" stroke-linecap="round"><path d="M5 10l7 21M16 6l8 25M36 7l-5 15"/></svg>Woo Lab</a><button aria-expanded=false>Menu</button><nav></nav></header>
 <main></main>
-<footer><div><section><small>Contact</small><b>Sunghwa Woo, Ph.D. · Woo Lab</b><br>Korea Institute of Energy Technology (KENTECH)<br>21 Kentech-gil, Naju, 58330, Republic of Korea</section><section>Lab email and room to be announced<br><a class=link href="https://gs.kentech.ac.kr/">Graduate School ↗</a></section><a href="#top" onclick="window.scrollTo(0,0);return false">Back to top ↑</a></div></footer>
+<footer><div><section><small>Contact</small><b>Sunghwa Woo, Ph.D. · Woo Lab</b><br>Korea Institute of Energy Technology (KENTECH)<br>21 Kentech-gil, Naju, 58330, Republic of Korea</section><section>Lab email and room to be announced<br><a class=link href="https://gs.kentech.ac.kr/">Graduate School ↗</a><br><a class="adminAccess" href="./admin/">Admin</a></section><a href="#top" onclick="window.scrollTo(0,0);return false">Back to top ↑</a></div></footer>
 <script>
 /*LAYOUT*/
 const data=__DATA__,admin=__ADMIN__
@@ -109,7 +109,7 @@ const e=x=>x.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;
 const {home:[h],members,pi:[pi],papers,news,gallery,research:[r],methods:areas,uses,join:[intro],steps,contact:[[email,room,address,scholar,grad]]}=JSON.parse(JSON.stringify(data),(k,v)=>typeof v==='string'?e(v):v)
 papers.sort((a,b)=>b[0]-a[0])
 const photo=(src,alt)=>src?'<img loading=lazy width=112 style="border-radius:8px" src="'+src+'" alt="'+alt+'">':''
-document.querySelector('footer div').innerHTML='<section><small>Contact</small><b>'+pi[0]+' · Woo Lab</b><br>Korea Institute of Energy Technology (KENTECH)<br>'+room+' '+address+'</section><section>'+(email?'<a href="mailto:'+email+'">'+email+'</a>':'Lab email to be announced')+'<br><a class=link href="'+grad+'">Graduate School</a></section><a href="#top" onclick="scrollTo(0,0);return false">Back to top ↑</a>'
+document.querySelector('footer div').innerHTML='<section><small>Contact</small><b>'+pi[0]+' · Woo Lab</b><br>Korea Institute of Energy Technology (KENTECH)<br>'+room+' '+address+'</section><section>'+(email?'<a href="mailto:'+email+'">'+email+'</a>':'Lab email to be announced')+'<br><a class=link href="'+grad+'">Graduate School</a><br><a class="adminAccess" href="./admin/">Admin</a></section><a href="#top" onclick="scrollTo(0,0);return false">Back to top ↑</a>'
 const group=status=>members.filter(m=>m[2]===status).map(([name,role,_,mail,pic])=>'<div data-entry="member-'+encodeURIComponent(name)+'">'+photo(pic,name)+section(name,role+(mail?'<br>'+mail:''))+'</div>').join('')||(status==='Current'?'The research group is forming. '+link('join','Join us'):'No alumni yet.')
 const main=document.querySelector('main'),nav=document.querySelector('nav'),btn=document.querySelector('button')
 const pages={home:'Home',team:'Team',research:'Research',publications:'Publications',board:'Board',join:'Join us'}

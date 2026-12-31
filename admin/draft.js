@@ -1,5 +1,5 @@
 const seed=__SEED__
-const draftKey='woo-lab-admin:'+seed.hash
+const draftKey='woo-lab-admin:'+(seed.preview?'preview:'+seed.branch:'official')+':'+seed.hash
 const loadDraft=()=>JSON.parse(localStorage.getItem(draftKey)||'null')
 let baseline=loadDraft()
 const initial=baseline?.data||seed.data
@@ -34,11 +34,13 @@ function openSync(){
  const copy=document.getElementById('copyDraft'),note=document.getElementById('syncNote')
  const payload=JSON.stringify(loadDraft()?.data||seed.data,null,2)+'\n'
  copy.disabled=true
- note.textContent='현재 develop 버전 확인 중…'
- fetch('https://api.github.com/repos/WooLab-Kentech/WooLab-Kentech.github.io/contents/content/site.json?ref=develop',{cache:'no-store',signal:AbortSignal.timeout(10000)}).then(r=>r.json()).then(meta=>{
+ document.getElementById('editOnGit').hidden=true
+ if(seed.preview&&seed.branch==='main'){note.textContent='아직 개편 브랜치가 없습니다. 공식 수정은 공식 Admin을 이용하세요.';return}
+ note.textContent=seed.branch+' 버전 확인 중…'
+ fetch('https://api.github.com/repos/WooLab-Kentech/WooLab-Kentech.github.io/contents/content/site.json?ref='+encodeURIComponent(seed.branch),{cache:'no-store',signal:AbortSignal.timeout(10000)}).then(r=>r.json()).then(meta=>{
  if(meta.sha!==seed.hash)throw Error('버전을 확인할 수 없거나 다른 변경이 있어요. 먼저 초안을 다운로드하고 최신 미리보기를 확인하세요.')
  if(new Blob([payload]).size>950000)throw Error('온라인 편집에 큰 파일입니다. 초안을 다운로드해 이 대화에 첨부해 주세요.')
- note.textContent='GitHub에서 파일 내용을 Ctrl+A → Ctrl+V로 교체한 후 Commit changes를 눌러 develop에 저장하세요. 공개 저장소이므로 개인정보는 제외하세요.'
+ note.textContent='GitHub에서 파일 내용을 Ctrl+A → Ctrl+V로 교체한 후 Commit changes를 눌러 '+seed.branch+'에 저장하세요. 공개 저장소이므로 개인정보는 제외하세요.'
  copy.disabled=false
  }).catch(e=>note.textContent=e.message)
  copy.onclick=async()=>{
