@@ -1,0 +1,338 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Woo Lab · KENTECH</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;font:17px/1.65 Arial,sans-serif;color:#132f34}a{color:inherit;text-decoration:none}a:hover,nav a.active,summary:hover{color:#007965}header,nav,.brand,footer div,.row{display:flex;align-items:center;justify-content:space-between;gap:24px}header,main,footer div{width:min(88%,1260px);margin:auto}header{height:91px}.brand{font-size:27px;letter-spacing:-1px;font-weight:bold;gap:10px}svg{width:42px}nav{font-size:16px;gap:clamp(16px,2.5vw,42px)}nav a.active{box-shadow:0 2px}nav a:last-child,.btn{background:#075c52;color:white;border-radius:6px;padding:10px 21px;display:inline-block;font-size:16px}nav a:last-child:hover,.btn:hover{background:#123b3c;color:white}nav a:last-child.active{background:#0b7668;color:white}
+main{min-height:65vh;border-top:1px solid #dee6e2;padding:60px 0 90px}.hero{display:grid;grid-template-columns:1fr 48%;gap:4%;align-items:center;margin:0 0 60px}canvas{width:100%;display:block;background:radial-gradient(ellipse at 54% 50%,#095158,#05292c);border-radius:10px}
+h1,h2,h3,p{margin:0 0 20px}h1,h2{font:normal clamp(46px,5vw,75px)/1.06 Georgia,serif;letter-spacing:-.05em}h2{font-size:clamp(32px,3vw,44px)}em,small,.link{color:#08715f}small{display:block;font:600 12px/1.5 Arial;letter-spacing:1.7px;text-transform:uppercase;margin-bottom:18px}p{max-width:68ch;color:#496068}h3{font-size:22px;line-height:1.4;margin-bottom:9px}.link{font-weight:bold;font-size:16px}.row,article,details{border-top:1px solid #cfdbd8;padding:25px 0}.row p,.row h2,article p{margin:0}.row .link{flex-shrink:0}.split{display:grid;grid-template-columns:27% 1fr;gap:5%;margin-top:44px}aside a{display:block;padding:7px 0;color:#47605c}aside a:hover{font-weight:bold}article{scroll-margin:25px}summary{cursor:pointer;font-size:24px}summary span{font-size:14px;margin-left:20px;color:#54706c}details{padding:18px 0}.paper{display:flex;gap:24px;justify-content:space-between;padding:20px 0;border-bottom:1px solid #e3ece9;font-size:19px;line-height:1.4}.paper i{display:block;font-size:15px;margin-top:6px;color:#007965}footer{background:#eef5f2;font-size:15px}footer div{padding:42px 0}footer small{margin:0 0 6px}button{display:none}.kr{word-break:keep-all;overflow-wrap:anywhere;line-height:1.85}.kr h1{font:bold 42px Arial}.kr article{max-width:850px}.kr p{max-width:100%}figure{margin:0}img{max-width:100%}
+@media(max-width:850px){header{position:relative;height:75px}button{display:block;background:white;padding:8px 14px;border:1px solid #cbded8;border-radius:6px;color:inherit;font-size:16px}nav{display:none}nav.open{display:flex;position:absolute;top:100%;width:100%;background:white;align-items:start;flex-direction:column;padding:22px;box-shadow:0 12px 22px #1222}.hero,.split{display:block}.hero{margin-bottom:34px}canvas{margin-top:32px}main{padding:36px 0 60px}.row,footer div{flex-direction:column;align-items:start;gap:12px}aside{margin-bottom:28px}h1{font-size:clamp(40px,10vw,60px)}}
+
+.map{display:grid;grid-template-columns:46% 8% 46%;align-items:center;margin-top:38px}
+.map details{padding:12px 0}.map summary{font-size:clamp(18px,1.65vw,24px);font-weight:500;display:flex;align-items:center;gap:16px;cursor:pointer}
+.map summary:before{content:attr(data-num);color:#08715f;font:14px monospace}
+.map summary:after{content:'+';margin-left:auto;color:#08715f}.map details[open] summary:after{content:'−'}
+.map details p{margin:12px 16px 4px 34px;font-size:16px}
+.map svg{width:100%;height:270px}.use{background:#e6f4ee;padding:clamp(20px,3vw,46px);border-radius:10px}.use h2{font-size:clamp(30px,2.9vw,42px)}.use div{padding:12px 0;border-top:1px solid #bdd9cf;font-size:16px}.use b{display:block}.use .link{display:inline-block;margin-top:12px}
+@media(max-width:760px){.map{display:block}.map svg{display:none}.use{margin-top:24px}.map summary{gap:10px}}
+
+.tabs,.filters{display:flex;align-items:center;gap:clamp(12px,3vw,40px);flex-wrap:wrap;margin:0 0 38px;border-bottom:1px solid #cfdeda}
+.tabs a{padding:10px 0 14px;color:#496068;font-size:clamp(14px,1.55vw,20px)}
+.tabs a[aria-current],.tabs a:hover{color:#006b59;box-shadow:inset 0 -3px #007965}
+.filters{padding:16px 20px;background:#eef6f3;border:none;border-radius:9px;gap:16px;font-size:16px}
+.filters select,.filters button{display:inline-block;color:#075c52;font:inherit;background:white;border:1px solid #bad3ca;padding:7px 12px;border-radius:5px;cursor:pointer}
+.filters button{background:none;border:none;text-decoration:underline;text-underline-offset:4px}
+.filters output{margin-left:auto;font-weight:bold}
+.year{display:grid;grid-template-columns:18% 1fr;border-top:1px solid #bdd2ce;padding:16px 0}
+.year h2{padding-top:13px}.year .paper:last-child{border:none}
+@media(max-width:620px){.year{display:block}.year h2{margin:0}.tabs{gap:8px 15px}.filters{padding:12px;gap:12px}.filters label{display:grid}.tabs a{line-height:1.3}}
+
+.filters{gap:12px;margin-bottom:16px}
+.query{display:flex;align-items:center;gap:10px;flex:1 0 100%;border-top:1px solid #c6dbd6;padding-top:14px}
+.query input{font:inherit;padding:9px 12px;border:1px solid #bad3ca;border-radius:5px;flex:1;min-width:0}
+.key,.resources{display:flex;gap:8px 22px;flex-wrap:wrap;font-size:15px;color:#40635e}
+.key{margin:14px 0 22px}.citation.paper{display:block;border-top:0;line-height:1.5;padding:20px 0}
+.citation>a{font-weight:600;font-size:21px}.citation:hover{color:inherit}.authors{margin:9px 0;color:#445b60;font-size:16px;line-height:1.75}
+.authors strong{color:#064a42}.authors sup,.key b{color:#007b65;font-weight:bold;line-height:0}
+.resources{margin-top:12px}.resources a{color:#006652;text-decoration:underline;text-underline-offset:4px;overflow-wrap:anywhere}
+@media(max-width:620px){.query{flex-wrap:wrap}.query input{flex-basis:100%;order:-1}.citation>a{font-size:19px}}
+
+.adminAccess{font-size:14px;color:#24665a;border:1px solid #bdd8ce;padding:5px 10px;border-radius:6px;white-space:nowrap}
+nav a:last-child.adminAccess{background:white;color:#185c51;padding:6px 10px}nav a[href="#join"]{background:#075c52;color:white;padding:8px 14px;border-radius:6px}
+nav{gap:clamp(12px,1.8vw,30px)}
+@media(min-width:851px) and (max-width:1080px){header{width:96%}nav{gap:12px;font-size:14px}}
+.extra{display:block;margin:20px 0;max-width:100%}.extra.btn{width:fit-content}
+.shifted{position:relative;translate:var(--move-x,0px) var(--move-y,0px);z-index:1}
+@media(max-width:760px){.shifted{translate:var(--small-x,0px) var(--small-y,0px)}.smallsize{font-size:var(--small-size)!important}.smallwidth{width:var(--small-width)!important}}
+
+footer .adminAccess{display:inline-block;font-size:12px;border:0;padding:0;margin-top:9px;color:#526966}
+.query{border:0;padding:0}
+.yearChoices{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.yearChoices button{display:inline-block;font:inherit;font-size:16px;padding:8px 15px;min-height:42px;border-radius:7px;border:1px solid #c2d8d3;color:#075c52;background:white;cursor:pointer}
+.yearChoices button:hover{background:#eaf5f1}
+.yearChoices button[aria-pressed=true]{color:white;background:#075c52;border-color:#075c52}
+
+#results+.filters{margin-top:24px}
+@media(max-width:620px){.yearChoices{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}.yearChoices button{font-size:15px;padding:8px 2px}}
+.year{grid-template-columns:clamp(90px,12%,146px) minmax(0,1fr)}
+.paper.citation{display:grid;grid-template-columns:72px minmax(0,1fr);gap:22px;align-items:start}
+.citation h3{font-size:20px;margin:0;line-height:1.4;letter-spacing:-.02em}
+.source{display:flex;align-items:baseline;gap:4px 14px;flex-wrap:wrap}
+.citation .source i{margin:0}.identifier{color:#52686c;font-size:14px;overflow-wrap:anywhere}
+@media(max-width:620px){.paper.citation{grid-template-columns:56px minmax(0,1fr);gap:12px}.citation h3{font-size:17px}.authors{font-size:15px}.citation .resources a{font-size:12px;padding:4px 1px}}
+.citation .paperTitle{display:inline;padding:0;border:0;background:none;color:var(--ink);font:inherit;text-align:left;cursor:pointer}
+.paperTitle:hover{text-decoration:underline;text-underline-offset:4px}
+.citation.paper{padding-block:var(--spacing)}.citation h3{font-size:var(--heading)}.citation .authors{font-size:var(--byline)}
+body:has(#publicationDialog[open]){overflow:hidden}
+#publicationDialog{border:none;background:white;color:#163b3b;padding:0;border-radius:16px;width:min(1150px,94vw);max-width:none;max-height:92dvh;box-shadow:0 25px 80px #001b2444}
+#publicationDialog::backdrop{background:rgba(8,32,34,.42);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+#publicationDialog button{display:inline-grid;place-items:center;border:0;cursor:pointer;line-height:1}
+.modalHead,.modalBottom,.figInfo{display:flex;align-items:center;gap:12px;padding:12px 26px;justify-content:space-between}
+.modalHead{border-bottom:1px solid #dce7e4}.modalHead small{margin:0}.modalHead button{border-radius:50%;background:#e8f2ef;width:35px;height:35px;font-size:24px;color:#144b40}
+.modalBody{display:flex;max-height:calc(90dvh - 136px);overflow:auto;overscroll-behavior:contain}
+.modalBody.reverse{flex-direction:row-reverse}
+.reading{flex:1;min-width:0;padding:28px;overflow-wrap:anywhere}
+.reading h2{font:600 var(--heading)/1.28 Arial,sans-serif;letter-spacing:-.025em;color:var(--ink);margin:0 0 14px}
+.reading .authors{font-size:15px;line-height:1.6}.reading .source{font-size:15px;color:#08715f}
+.reading h3{border-top:1px solid #dce7e4;margin-top:21px;padding-top:20px;font-size:19px}
+.reading p{font-size:var(--body);line-height:1.75;white-space:pre-line;color:#324e52;max-width:none}
+.reading .key{font-size:13px;gap:5px 12px}
+.carousel{width:var(--share);min-width:0;background:#f2f6f5;padding:18px;position:sticky;top:0;align-self:flex-start}
+.slides{display:flex;overflow:hidden;background:white;position:relative;border-radius:9px}
+.slides img{width:100%;flex:0 0 100%;object-fit:contain;height:min(52vh,475px);min-width:0}
+#publicationDialog .arrow{position:absolute;top:50%;transform:translateY(-50%);width:38px;height:48px;border-radius:7px;color:white;background:#123e4199;font-size:30px}
+#publicationDialog .arrow:hover{background:#123e41de}.prev{left:5px}.next{right:5px}
+.figInfo{padding:12px 0 0;font-size:14px;flex-wrap:wrap;overflow-wrap:anywhere}.figInfo button{background:transparent;color:#076353;font-size:14px}
+.modalBottom{border-top:1px solid #dce7e4;justify-content:flex-end}.modalBottom a{padding:9px 18px;border:1px solid #086353;border-radius:6px;color:#086353;font-size:15px;font-weight:600}
+.modalBottom a:first-child{background:#086353;color:white}
+@media(max-width:760px){.modalBody,.modalBody.reverse{display:block}.carousel{width:100%;position:static;padding:12px}.slides img{height:30vh}.reading{padding:18px}.modalHead,.modalBottom{padding:10px 16px}.reading h2{font-size:min(22px,var(--heading))}.citation h3{font-size:min(18px,var(--heading))}.modalBottom a{padding:8px 12px}}
+#results .paper.citation{display:block}
+#publicationDialog .modalBottom{gap:10px;flex-wrap:nowrap}
+#publicationDialog .modalBottom a,#publicationDialog .modalBottom button{display:inline-flex;justify-content:center;align-items:center;min-height:43px;font:600 15px/1.2 Arial,sans-serif;padding:8px 18px;border-radius:7px}
+#publicationDialog .modalBottom a:hover{background:#134b45;color:white}
+#publicationDialog .modalBottom button:disabled{cursor:not-allowed;background:#f1f4f4;color:#526368;border:1px solid #dce5e4;flex-direction:column}
+.modalBottom button span{font:normal 11px Arial}
+@media(max-width:480px){#publicationDialog .modalBottom>*{flex:1;white-space:nowrap;padding-inline:6px!important}}
+
+.pubHeading{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:26px}
+.pubHeading h1{margin:0}
+
+
+
+
+@media(max-width:650px){.pubHeading{align-items:flex-start;flex-direction:column;gap:12px;margin-bottom:20px}}
+</style>
+<header><a class=brand href="#home"><svg viewBox="0 0 44 40" fill="none" stroke="#008372" stroke-width="7" stroke-linecap="round"><path d="M5 10l7 21M16 6l8 25M36 7l-5 15"/></svg>Woo Lab</a><button aria-expanded=false>Menu</button><nav></nav></header>
+<main></main>
+<footer><div><section><small>Contact</small><b>Sunghwa Woo, Ph.D. · Woo Lab</b><br>Korea Institute of Energy Technology (KENTECH)<br>21 Kentech-gil, Naju, 58330, Republic of Korea</section><section>Lab email and room to be announced<br><a class=link href="https://gs.kentech.ac.kr/">Graduate School ↗</a></section><a href="#top" onclick="window.scrollTo(0,0);return false">Back to top ↑</a></div></footer>
+<script>
+let layout={},studioRoute='',currentScope=''
+const fonts=['Arial','Georgia','Verdana','Trebuchet MS','Times New Roman','Courier New','system-ui','Malgun Gothic','Apple SD Gothic Neo','Gulim','Batang','sans-serif','serif']
+const editTargets='.editablePart,h1,h2,h3,p,small,a,button,img,canvas,figcaption,summary,em,.use>div,.filters,.filters select,.filters input,.key,.authors,.citation i,.resources,.tabs,.row,.hero,.map,article,.use,figure,footer section,footer b'
+function stableKey(n){
+ const path=[]
+ while(n&&n!==main){
+ if(n.dataset.entry){path.unshift(n.dataset.entry);break}
+ const siblings=n.parentElement?[...n.parentElement.children].filter(t=>t.tagName===n.tagName&&!t.hasAttribute('data-extra')):[n]
+ path.unshift(n.tagName+siblings.indexOf(n))
+ if(n.matches('header,footer'))break
+ n=n.parentElement
+ }
+ return path.join('.')
+}
+function styleBlock(n,b){
+ if(!b)return
+ const s=n.style
+ if(b.hidden)s.display='none'
+ if(b.text!=null&&(!b.base||n.textContent===b.base||n.dataset.customized)){
+ n.textContent=b.text;n.dataset.customized='1';s.whiteSpace='pre-line'
+ }
+ if(b.href&&n.tagName==='A')n.setAttribute('href',b.href)
+ if(b.src&&n.tagName==='IMG')n.src=b.src
+ if(b.alt!=null&&n.tagName==='IMG')n.alt=b.alt
+ if(b.font)s.fontFamily=b.font
+ if(b.weight)s.fontWeight=b.weight
+ if(b.align)s.textAlign=b.align
+ if(b.color)s.color=b.color
+ if(b.bg)s.background=b.bg
+ if(b.italic!=null)s.fontStyle=b.italic?'italic':'normal'
+ for(const k of ['size','width','radius','padding','gap','x','y']){
+ const prop={size:'font-size',width:'width',radius:'border-radius',padding:'padding',gap:'margin-bottom',x:'--move-x',y:'--move-y'}[k]
+ if(b[k]!=null)s.setProperty(prop,b[k]+'px')
+ }
+ if(b.width){s.maxWidth='100%';if(n.tagName==='A')s.display='inline-block'}
+ if(b.x||b.y||b.mx||b.my||b.mobileSize||b.mobileWidth||n.classList.contains('shifted')){
+ n.classList.add('shifted')
+ if(['A','EM','B','I','SPAN'].includes(n.tagName))s.display='inline-block'
+ for(const [k,p] of [['mx','--small-x'],['my','--small-y'],['mobileSize','--small-size'],['mobileWidth','--small-width']])if(b[k]!=null)s.setProperty(p,b[k]+'px')
+ if(b.mobileSize)n.classList.add('smallsize')
+ if(b.mobileWidth)n.classList.add('smallwidth')
+ }
+}
+function decorate(root){
+ if(!root.querySelectorAll)return
+ for(let n of root.querySelectorAll(editTargets)){
+ if(n.dataset.block||n.closest('.adminAccess'))continue
+ const prefix=n.closest('header,footer')?'shared':currentScope
+ const id=prefix+':'+stableKey(n)
+ const b=layout[id]
+ if(n.tagName==='CANVAS'&&b?.src){
+ const img=document.createElement('img');img.src=b.src;img.style.maxWidth='100%';n.replaceWith(img);n=img
+ }
+ n.dataset.block=id
+ styleBlock(n,b)
+ }
+}
+function decoratePage(route){
+ if(!main.querySelectorAll)return
+ currentScope=route
+ decorate(document)
+ for(const [id,b] of Object.entries(layout)){
+ if(!id.startsWith(route+':extra-')||!b.kind)continue
+ const n=document.createElement({text:'p',image:'img',button:'a'}[b.kind])
+ n.dataset.extra='1';n.dataset.block=id;n.className='extra'+(b.kind==='button'?' btn':'')
+ if(b.kind==='button')n.href='#join'
+ const anchor=b.before&&[...main.children].filter(c=>!c.dataset.extra)[b.before-1]
+ if(anchor)main.insertBefore(n,anchor);else main.append(n)
+ styleBlock(n,b)
+ }
+}
+
+const data={"home":[["Engineering microbes for","sustainable bioproduction.","We study how microbes adapt to new sources of carbon and use what we learn to turn plant and marine biomass into fuels and chemicals.","We are preparing to open at KENTECH in February 2027. Positions and dates will be announced here."]],"members":[],"pi":[["Sunghwa Woo, Ph.D.","Incoming Assistant Professor · KENTECH · February 2027","Postdoctoral Researcher, Systems Biology Research Group · 2023–2026","B.S. and Ph.D. in Chemical Engineering · Ph.D. awarded in 2023",""]],"papers":[["2026","Simultaneous optimization of lignocellulosic sugar catabolism via systematic laboratory evolution under complex selection pressure","Nature Communications","10.1038/s41467-026-75974-x",[["Sunghwa Woo",true,false],["Hyun Gyu Lim",true,false],["Brenna Norton-Baker",false,false],["Torrey M. Lind",false,false],["Nathan E. Gladden",false,false],["Yan Chen",false,false],["Ciara de Venecia",false,false],["Thomas Eng",false,false],["Christopher W. Johnson",false,false],["Aindrila Mukhopadhyay",false,false],["Christopher J. Petzold",false,false],["Adam M. Guss",false,false],["Gregg T. Beckham",false,false],["Adam M. Feist",false,true]],"","Efficient co-utilization of hexose and pentose sugars from lignocellulose is essential for microbial bioconversion, yet engineered catabolic pathways can be unstable or suboptimal in complex resource environments. Here, we use a Pseudomonas putida strain engineered to catabolize xylose and arabinose to examine how resource abundance, temporal availability, and subculturing shape evolutionary outcomes. Using an automated adaptive laboratory evolution (ALE) platform, we evolve the strain under simple single-substrate and complex multi-substrate selection pressures. These environments drive divergence between catabolic specialists and generalists. Weak or absent selection for xylose frequently leads to loss of xylose catabolism, whereas carbon-limited mixed-sugar environments promote stable retention and coordinated optimization of multiple catabolic pathways, enhancing growth and substrate utilization. Genomic, proteomic, and biochemical analyses show that pathway-specific fitness costs determine evolutionary stability. A generalist clone also shows improved indigoidine production from mixed sugars relative to the parental strain. Together, these findings show how resource dynamics shape fitness landscapes that govern catabolic specialization, generalization, evolutionary trade-offs, and engineering of bioconversion.",[["./figures/12-1.webp","Figure 1"],["./figures/12-2.webp","Figure 2"],["./figures/12-3.webp","Figure 3"],["./figures/12-4.webp","Figure 4"],["./figures/12-5.webp","Figure 5"]]],["2026","Advancing specialized biofoundries via automated adaptive laboratory evolution","Current Opinion in Biotechnology","10.1016/j.copbio.2026.103496",[["Adam M. Feist",true,true],["Sunghwa Woo",true,false]],"","Adaptive laboratory evolution (ALE) is a powerful strategy for improving microbial phenotypes by harnessing natural selection under defined environmental conditions. Through applying selection regimes, beneficial mutations accumulate, enabling the generation of strains with enhanced properties. However, conventional ALE is labor-intensive and difficult to scale, limiting reproducibility and broader discovery of evolutionary principles. Recent advances in robotics, automation, and computational infrastructure are transforming ALE into a scalable, data-rich experimental paradigm. Automated platforms enable standardized and complex protocols, realtime monitoring, and highly parallel evolution campaigns, improving consistency while generating longitudinal datasets that reveal convergent adaptive mechanisms. Here, we discuss the role of specialized biofoundries in advancing automated ALE and enabling large-scale evolutionary engineering. We review major automated ALE formats and outline key design principles for effective ALE biofoundries, highlighting how automated ALE can support autonomous experimentation and AI-guided strain engineering.",[["./figures/11-1.webp","Figure 1"],["./figures/11-2.webp","Figure 2"]]],["2025","Recent Advances in Alginate Lyase Engineering for Efficient Conversion of Alginate to Value-Added Products","Microbial Biotechnology","10.1111/1751-7915.70150",[["Hyo Jeong Shin",true,false],["Jo Hyun Moon",true,false],["Sunghwa Woo",false,false],["Chung Won Lee",false,false],["Gyoo Yeol Jung",false,true],["Hyun Gyu Lim",false,true]],"","",[]],["2024","Generation of a Vibrio-based platform for efficient conversion of raffinose through Adaptive Laboratory Evolution on a solid medium","Metabolic Engineering","10.1016/j.ymben.2024.11.001",[["Sunghwa Woo",true,false],["Yong Hee Han",true,false],["Hye Kyung Lee",true,false],["Dongyeop Baek",true,false],["Myung Hyun Noh",false,false],["Sukjae Han",false,false],["Hyun Gyu Lim",false,false],["Gyoo Yeol Jung",false,true],["Sang Woo Seo",false,true]],"","Raffinose, a trisaccharide abundantly found in soybeans, is a potential alternative carbon source for biorefineries. Nevertheless, residual intermediate di- or monosaccharides and low catabolic efficiency limit raffinose use through conventional microbial hosts. This study presents a Vibrio-based platform to convert raffinose efficiently. Vibrio sp. dhg was selected as the starting strain for the Adaptive Laboratory Evolution (ALE) strategy to leverage its significantly higher metabolic efficiency. We conducted ALE on a solid minimal medium supplemented with raffinose to prevent the enrichment of undesired phenotypes due to the shared effect of extracellular raffinose hydrolysis among multiple strains. As a result, we generated the VRA10 strain that efficiently utilizes raffinose without leaving behind degraded di- or monosaccharides, achieving a notable growth rate (0.40 h−1) and raffinose consumption rate (1.2 g/gdcw/h). Whole genome sequencing and reverse engineering identified that a missense mutation in the melB gene (encoding a melibiose/raffinose:sodium symporter) and the deletion of the two galR genes (encoding transcriptional repressors for galactose catabolism) facilitated rapid raffinose utiliza­ tion. The further engineered strain produced 6.2 g/L of citramalate from 20 g/L of raffinose. This study will pave the way for the efficient utilization of diverse raffinose-rich byproducts and the expansion of alternative carbon streams in biorefinery applications.",[["./figures/9-1.webp","Figure 1"],["./figures/9-2.webp","Figure 2"],["./figures/9-3.webp","Figure 3"],["./figures/9-4.webp","Figure 4"]]],["2024","Direct Itaconate Production from Brown Macroalgae Using Engineered Vibrio sp. dhg","Journal of Agricultural and Food Chemistry","10.1021/acs.jafc.4c04138",[["Jo Hyun Moon",true,false],["Sunghwa Woo",true,false],["Hyo Jeong Shin",false,false],["Hye Kyung Lee",false,false],["Gyoo Yeol Jung",false,true],["Hyun Gyu Lim",false,true]],"","Itaconate is a promising platform chemical with broad applicability, including the synthesis of poly(methyl methacrylate). Most studies on microbial itaconate production entail the use of crop-based feedstock, which imposes constraints due to its limited supply. Brown macroalgae have recently gained attention as next-generation biomass owing to their high biomass productivity and carbohydrate content and amenability to mass production. Therefore, the use of macroalgae for itaconate production warrants exploration. In this study, the direct production of itaconate from brown macroalgae was demonstrated using engineered Vibrio sp. dhg, which has emerged as an efficient platform host for brown macroalgal biorefineries. Specifically, to enhance production, cis-aconitate decarboxylase (Cad) from Aspergillus terreus was heterologously expressed and isocitrate dehydrogenase (icd) was deleted. Notably, the resulting strain, VIC, achieved itaconate titers of 2.5 and 1.5 g/L from a mixture of alginate and mannitol (10 g/L of each) and 40 g/L of raw Saccharina japonica (S. japonica), respectively. Overall, this study highlights the utility of brown macroalgae as feedstock, as well as that of Vibrio sp. dhg as a platform strain for improving itaconate bioproduction.",[["./figures/8-1.webp","Figure 1"],["./figures/8-2.webp","Figure 2"],["./figures/8-3.webp","Figure 3"],["./figures/8-4.webp","Figure 4"]]],["2024","Direct and robust citramalate production from brown macroalgae using fast-growing Vibrio sp. dhg","Bioresource Technology","10.1016/j.biortech.2024.130304",[["Hye Kyung Lee",true,false],["Sunghwa Woo",true,false],["Dongyeop Baek",false,false],["Myeongwon Min",false,false],["Gyoo Yeol Jung",false,true],["Hyun Gyu Lim",false,true]],"","Brown macroalgae is a promising feedstock for biorefinery owing to its high biomass productivity and contents of carbohydrates such as alginate and mannitol. However, the limited availability of microbial platforms efficiently catabolizing the brown macroalgae sugars has restricted its utilization. In this study, the direct production of citramalate, an important industrial compound, was demonstrated from brown macroalgae by utilizing Vibrio sp. dhg, which has a remarkably efficient catabolism of alginate and mannitol. Specifically, citramalate synthase from Methanocaldococcus jannaschii was synthetically expressed, and competing pathways were removed to maximally redirect the carbon flux toward citramalate production. Notably, a resulting strain, VXHC, produced citramalate up to 9.8 g/L from a 20 g/L mixture of alginate and mannitol regardless of their ratios. Citramalate was robustly produced even when diverse brown macroalgae were provided directly. Collectively, this study showcased the high potential of brown macroalgae biorefinery using Vibrio sp. dhg.",[["./figures/7-1.webp","Figure 1"],["./figures/7-2.webp","Figure 2"],["./figures/7-3.webp","Figure 3"],["./figures/7-4.webp","Figure 4"]]],["2022","A Vibrio-based microbial platform for accelerated lignocellulosic sugar conversion","Biotechnology for Biofuels and Bioproducts","10.1186/s13068-022-02157-3",[["Sunghwa Woo",true,false],["Hyun Gyu Lim",true,false],["Yong Hee Han",true,false],["Sungwoo Park",false,false],["Myung Hyun Noh",false,false],["Dongyeop Baek",false,false],["Jo Hyun Moon",false,false],["Sang Woo Seo",false,true],["Gyoo Yeol Jung",false,true]],"","Background: Owing to increasing concerns about climate change and the depletion of fossil fuels, the development of efficient microbial processes for biochemical production from lignocellulosic biomass has been a key issue. Because process efficiency is greatly affected by the inherent metabolic activities of host microorganisms, it is essential to utilize a microorganism that can rapidly convert biomass-derived sugars. Here, we report a novel Vibrio-based microbial platform that can rapidly and simultaneously consume three major lignocellulosic sugars (i.e., glucose, xylose, and arabinose) faster than any previously reported microorganisms. Results: The xylose isomerase pathway was constructed in Vibrio sp. dhg, which naturally displays high metabolic activities on glucose and arabinose but lacks xylose catabolism. Subsequent adaptive laboratory evolution significantly improved xylose catabolism of initial strain and led to unprecedently high growth and sugar uptake rate (0.67 ­h−1 and 2.15 g ­gdry cell weight −1 ­h−1, respectively). Furthermore, we achieved co-consumption of the three sugars by deletion of PtsG and introduction of GalP. We validated its superior performance and applicability by demonstrating efficient lactate production with high productivity (1.15 g/L/h) and titer (83 g/L). Conclusions: In this study, we developed a Vibrio-based microbial platform with rapid and simultaneous utilization of the three major sugars from lignocellulosic biomass by applying an integrated approach of rational and evolutionary engineering. We believe that the developed strain can be broadly utilized to accelerate the production of diverse biochemicals from lignocellulosic biomass.",[["./figures/4-1.webp","Figure 1"],["./figures/4-2.webp","Figure 2"],["./figures/4-3.webp","Figure 3"],["./figures/4-4.webp","Figure 4"]]],["2019","Vibrio sp. dhg as a platform for the biorefinery of brown macroalgae","Nature Communications","10.1038/s41467-019-10371-1",[["Hyun Gyu Lim",true,false],["Dong Hun Kwak",true,false],["Sungwoo Park",true,false],["Sunghwa Woo",true,false],["Jae-Seong Yang",false,false],["Chae Won Kang",false,false],["Beomhee Kim",false,false],["Myung Hyun Noh",false,false],["Sang Woo Seo",false,true],["Gyoo Yeol Jung",false,true]],"","Although brown macroalgae holds potential as an alternative feedstock, its utilization by conventional microbial platforms has been limited due to the inability to metabolize one of the principal sugars, alginate. Here, we isolate Vibrio sp. dhg, a fast-growing bacterium that can efficiently assimilate alginate. Based on systematic characterization of the genomic information of Vibrio sp. dhg, we establish a genetic toolbox for its engineering. We also demonstrate its ability to rapidly produce ethanol, 2,3-butanediol, and lycopene from brown macroalgae sugar mixture with high productivities and yields. Collectively, Vibrio sp. dhg can be used as a platform for the efficient conversion of brown macroalgae sugars into diverse value-added biochemicals.",[["./figures/2-1.webp","Figure 1"],["./figures/2-2.webp","Figure 2"],["./figures/2-3.webp","Figure 3"],["./figures/2-4.webp","Figure 4"]]],["2023","Indole-3-acetic Acid Production from Alginate by Vibrio sp. dhg: Physiology and Characteristics","Biotechnology and Bioprocess Engineering","10.1007/s12257-023-0056-x",[["Hyo Jeong Shin",false,false],["Sunghwa Woo",false,false],["Gyoo Yeol Jung",false,true],["Jong Moon Park",false,true]],"","",[]],["2022","Recent Advances in the Utilization of Brown Macroalgae as Feedstock for Microbial Biorefinery","Biotechnology and Bioprocess Engineering","10.1007/s12257-022-0301-8",[["Sunghwa Woo",true,false],["Jo Hyun Moon",true,false],["Junyeong Sung",false,false],["Dongyeop Baek",false,false],["Yang Jun Shon",false,false],["Gyoo Yeol Jung",false,true]],"","A stable and economical supply of biomass is essential for meeting the increasing demand for bioproducts. In this regard, numerous studies on the utilization of macroalgal biomass as feedstock are in progress to exploit its high productivity, high carbohydrate content, low cost, and easy pretreatment. Macroalgal biomass is classified as green, red, and brown depending on the color of its photosynthetic pigments and chlorophyll. Owing to considerable differences in ecology, habitat, and carbohydrate composition, it is necessary to study each macroalgae type as a separate and distinct biomass feedstock. Among them, the utilization of brown macroalgae as a feedstock is expected to not only reduce process costs but also alleviate environmental pollution. Therefore, in this review, we provide a comprehensive and detailed summary of recent advances in the microbial bioconversion of brown macroalgae. Brown macroalgal carbohydrates primarily comprise mannitol, laminarin, alginate, and fucoidan, which require different hydrolases or catabolic enzymes for microbial bioconversion. Therefore, depending on the carbohydrate type, relevant papers were identified and summarized. Given the numerous reports on the successful and efficient utilization of alginate, which is the most abundant carbohydrate in brown macroalgae, we reasoned that the potential of brown macroalgaebased biorefinery is relatively high. Moreover, follow-up studies can contribute to enhance the economic feasibility and commercialization of brown macroalgae-based biorefinery products.",[["./figures/5-1.webp","Figure 1"],["./figures/5-2.webp","Figure 2"]]],["2019","Enhanced Lycopene Production in Escherichia coli by Expression of Two MEP Pathway Enzymes from Vibrio sp. Dhg","Catalysts","10.3390/catal9121003",[["Min Jae Kim",true,false],["Myung Hyun Noh",true,false],["Sunghwa Woo",false,false],["Hyun Gyu Lim",false,true],["Gyoo Yeol Jung",false,true]],"","",[]],["2018","Production of itaconic acid from acetate by engineering acid-tolerant Escherichia coli W","Biotechnology and Bioengineering","10.1002/bit.26508",[["Myung Hyun Noh",true,false],["Hyun Gyu Lim",true,false],["Sung Hwa Woo",false,false],["Jinyi Song",false,false],["Gyoo Yeol Jung",false,true]],"","",[]]],"news":[["2026-11","Poster","JBEI Annual Meeting, Napa","Chitin utilization in Vibrio natriegens through adaptive laboratory evolution.",""],["2026-07","Paper","Simultaneous optimization of lignocellulosic sugar catabolism via systematic laboratory evolution under complex selection pressure","Nature Communications","https://doi.org/10.1038/s41467-026-75974-x"],["2026-04","Paper","Advancing specialized biofoundries via automated adaptive laboratory evolution","Current Opinion in Biotechnology","https://doi.org/10.1016/j.copbio.2026.103496"]],"gallery":[],"research":[["From biomass to bioproducts","We combine five approaches to study how microbes adapt to renewable carbon sources and turn them into fuels and chemicals.","Microbial bioproduction"]],"methods":[["Synthetic biology","We study how genetic control systems coordinate the enzymes that carry carbon through a cell."],["Systems biology","We combine genome and protein measurements to understand why cells with similar genes can behave differently."],["Metabolic engineering","Plant biomass contains several sugars. We study how cells divide their resources among these sugars and how that shapes product yield."],["Evolutionary engineering","We follow microbial populations over time to learn which adaptations recur and which depend on a population’s history."],["Laboratory automation","Automated cultivation lets us compare many populations over time and relate their growth histories to changes in metabolism."]],"uses":[["Marine biomass","Turning brown seaweed into citramalate and itaconate"],["Plant biomass","Using mixed sugars from plant residues for microbial production"]],"join":[["2027년 2월 한국에너지공과대학교에서 연구실을 시작할 예정입니다. 대학원생과 학부 인턴의 모집 일정, 인원, 문의 이메일은 확정되는 대로 이곳에 안내하겠습니다."]],"steps":[["지원하기 전에","관심 있는 연구 주제와 논문을 살펴보고 직접 풀어 보고 싶은 질문을 하나 골라 보세요."],["01　관심 과정 선택하기","대학원 진학을 생각한다면 희망 학위 과정과 입학 시기, 연구하고 싶은 주제를 정리해 보세요.\n학부 인턴십에 관심이 있다면 참여 가능한 기간과 주당 시간, 연구실에서 배우고 싶은 내용을 생각해 보세요."],["02　이메일로 문의하기","연락처가 공개되면 이름과 소속, 희망 과정, 시작 가능한 시기를 적어 보내 주세요. 관심을 갖게 된 계기와 관련 수업이나 프로젝트 경험을 간단히 소개해 주시면 대화에 도움이 됩니다.\n\n메일 제목 예시　[대학원 진학 문의] 2027년 가을학기 석사과정 희망 – 홍길동"],["03　면담 준비하기","면담 일정이 정해지면 관심 있는 연구 질문과 함께 지도 방식, 연구실 생활, 진로에 관해 궁금한 점을 준비해 오세요. 대학원 입학 일정과 제출 서류는 학교의 공식 모집 요강을 확인해 주세요."]],"contact":[["","","21 Kentech-gil, Naju, 58330, Republic of Korea","https://scholar.google.co.kr/citations?user=mppbQDIAAAAJ&hl=ko","https://gs.kentech.ac.kr/"]],"templates":[["20","16","#153739","20","left","yes"],["25","16","#153739","45","5","left"]]},admin=false
+const e=x=>x.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;').replaceAll("'",'&#39;').replaceAll('\n','<br>')
+const {home:[h],members,pi:[pi],papers,news,gallery,research:[r],methods:areas,uses,join:[intro],steps,contact:[[email,room,address,scholar,grad]]}=JSON.parse(JSON.stringify(data),(k,v)=>typeof v==='string'?e(v):v)
+papers.sort((a,b)=>b[0]-a[0])
+const photo=(src,alt)=>src?'<img loading=lazy width=112 style="border-radius:8px" src="'+src+'" alt="'+alt+'">':''
+document.querySelector('footer div').innerHTML='<section><small>Contact</small><b>'+pi[0]+' · Woo Lab</b><br>Korea Institute of Energy Technology (KENTECH)<br>'+room+' '+address+'</section><section>'+(email?'<a href="mailto:'+email+'">'+email+'</a>':'Lab email to be announced')+'<br><a class=link href="'+grad+'">Graduate School</a></section><a href="#top" onclick="scrollTo(0,0);return false">Back to top ↑</a>'
+const group=status=>members.filter(m=>m[2]===status).map(([name,role,_,mail,pic])=>'<div data-entry="member-'+encodeURIComponent(name)+'">'+photo(pic,name)+section(name,role+(mail?'<br>'+mail:''))+'</div>').join('')||(status==='Current'?'The research group is forming. '+link('join','Join us'):'No alumni yet.')
+const main=document.querySelector('main'),nav=document.querySelector('nav'),btn=document.querySelector('button')
+const pages={home:'Home',team:'Team',research:'Research',publications:'Publications',board:'Board',join:'Join us'}
+const link=(id,label)=>'<a class=link href="#'+id+'">'+label+' →</a>'
+const section=(title,body,id='')=>'<article id="'+id+'"><h3>'+title+'</h3><p>'+body+'</p></article>'
+const plain=s=>s.replaceAll('&amp;','&').replaceAll('&#39;',"'").replaceAll('&quot;','"')
+const norm=s=>plain(s).toLowerCase().normalize('NFKD').replace(/[^a-z0-9가-힣]/g,'')
+const [listing,detail]=data.templates
+let opened=null
+function publicationLinks(doi){
+ const doiUrl='https://doi.org/'+encodeURI(plain(doi)).replaceAll('#','%23').replaceAll('?','%3F')
+ const primary='<a href="'+doiUrl+'" target="_blank" rel="noopener noreferrer">DOI</a>'
+ return primary
+}
+function showPaper(index){
+ opened?.close()
+ const row=papers[index]
+ if(!row)return
+ const [year,title,journal,doi,authors,url,abstract,figs]=row
+ const dialog=document.createElement('dialog')
+ dialog.id='publicationDialog';dialog.setAttribute('aria-labelledby','detailTitle')
+ const tmp=document.createElement('div')
+ tmp.innerHTML=paper(row)
+ dialog.style.cssText='--heading:'+detail[0]+'px;--body:'+detail[1]+'px;--ink:'+detail[2]+';--share:'+detail[3]+'%'
+ const controls=figs.length>1
+ const gallery=figs.length?'<div class=carousel><div class=slides><img id=slide alt="">'+(controls?'<button class="arrow prev" aria-label="Previous figure">‹</button><button class="arrow next" aria-label="Next figure">›</button>':'')+'</div><div class=figInfo><span id=caption></span>'+(controls?'<button id=play>Pause</button>':'')+'</div></div>':''
+ dialog.innerHTML='<div class=modalHead><small>Publication · '+year+'</small><button aria-label="Close" id=dismiss>×</button></div><div class="modalBody '+(detail[5]==='right'?'reverse':'')+'">'+gallery+'<div class=reading><h2 id=detailTitle>'+title+'</h2>'+tmp.querySelector('.authors').outerHTML+tmp.querySelector('.source').outerHTML+(document.querySelector('main .key')?.outerHTML||'')+'<h3>Abstract</h3><p>'+(abstract||'The abstract is available on the journal website.')+'</p></div></div><div class=modalBottom>'+publicationLinks(doi)+'</div>'
+ document.body.append(dialog);opened=dialog
+ const find=s=>dialog.querySelector(s)
+ let i=0,timer,paused=matchMedia('(prefers-reduced-motion: reduce)').matches,active=false
+ function schedule(){
+ clearInterval(timer)
+ if(controls&&!paused)timer=setInterval(()=>{if(!document.hidden)slide(1)},Math.max(2,+detail[4])*1000)
+ }
+ function slide(direction){
+ if(active||!figs.length)return
+ const old=find('#slide')
+ i=(i+direction+figs.length)%figs.length
+ const [src,caption]=figs[i],img=direction?new Image():old
+ img.src=src;img.alt=caption||'Figure '+(i+1)
+ find('#caption').textContent=(i+1)+' / '+figs.length+'  ·  '+img.alt
+ if(direction){
+ if(img.animate&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+ active=true
+ img.style.position='absolute';img.style.inset='0';img.style.background='white'
+ old.after(img)
+ const anim=img.animate([{transform:'translateX('+direction*100+'%)'},{transform:'translateX(0)'}],{duration:460,easing:'ease-in-out'})
+ old.animate([{transform:'translateX(0)'},{transform:'translateX('+(-100*direction)+'%)'}],{duration:460,easing:'ease-in-out'})
+ const done=()=>{old.remove();img.id='slide';img.style.position='';active=false}
+ anim.onfinish=done;anim.oncancel=done
+ }else{old.replaceWith(img);img.id='slide'}
+ }
+ if(controls){const next=new Image();next.src=figs[(i+1)%figs.length][0]}
+ }
+ function manual(dir){slide(dir);schedule()}
+ if(figs.length)slide(0)
+ if(controls){
+ find('.prev').onclick=()=>manual(-1);find('.next').onclick=()=>manual(1)
+ const play=find('#play');play.textContent=paused?'Play':'Pause'
+ play.onclick=()=>{paused=!paused;play.textContent=paused?'Play':'Pause';schedule()}
+ dialog.onkeydown=e=>{if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();manual(e.key==='ArrowLeft'?-1:1)}}
+ schedule()
+ }
+ find('#dismiss').onclick=()=>dialog.close()
+ dialog.onclick=e=>{if(e.target===dialog)dialog.close()}
+ dialog.onclose=()=>{clearInterval(timer);dialog.remove();if(opened===dialog)opened=null}
+ dialog.showModal()
+}
+
+function paper(row){
+ const [year,title,journal,doi,authors,url]=row
+ const names=authors.map(([n,f,c])=>{
+ const label=['sunghwawoo','swoo'].includes(norm(n))?'<strong>'+n+'</strong>':n
+ return '<span>'+label+(f?'<sup title="Equal contribution">†</sup>':'')+(c?'<sup title="Corresponding author">*</sup>':'')+'</span>'
+ }).join(', ')
+ return '<article class="paper citation" style="--heading:'+listing[0]+'px;--byline:'+listing[1]+'px;--ink:'+listing[2]+';--spacing:'+listing[3]+'px" data-entry="doi-'+encodeURIComponent(doi)+'"><div class=biblio><h3><button class=paperTitle aria-haspopup="dialog" data-paper="'+papers.indexOf(row)+'">'+title+'</button></h3><div class="authors">'+names+'</div><div class=source><i>'+journal+' · '+year+'</i><span class=identifier style="display:'+(listing[5]==='yes'?'inline':'none')+'">doi: '+doi+'</span></div></div></article>'
+
+}
+const methods=areas.map(([t,b],i)=>'<details><summary data-num="0'+(i+1)+'">'+t+'</summary><p>'+b+'</p></details>').join('')
+const content={
+home:'<div class=hero><section><small>Woo Lab &nbsp; / &nbsp; KENTECH</small><h1><span class=editablePart>'+h[0]+'</span> <em>'+h[1]+'</em></h1><p>'+h[2]+'</p>'+link('research','Explore our research')+'</section><canvas aria-label="Illustration of microbial cells"></canvas></div><div class=row><div><small>Lab openings</small><h2>Interested in joining Woo Lab?</h2><p>'+h[3]+'</p></div><a class=btn href="#join">Join us &nbsp; →</a></div>',
+team:'',
+research:'<small>Research / Lab focus</small><h1>'+r[0]+'</h1><p>'+r[1]+'</p><div class=map><div><small>Methodology</small>'+methods+'</div><svg viewBox="0 0 100 270" preserveAspectRatio="none" aria-hidden="true"><path d="M0 37 C54 37 40 152 78 152 M0 94 C54 94 40 152 78 152 M0 152 H95 M0 210 C54 210 40 152 78 152 M0 267 C54 267 40 152 78 152 M85 145 L96 152 85 159" stroke="#439e88" stroke-width="1.6" fill="none"/></svg><section class=use><small>Application</small><h2>'+r[2]+'</h2>'+uses.map(([t,b])=>'<div><b>'+t+'</b><span class=editablePart>'+b+'</span></div>').join('')+'<a class=link href="#publications">Related publications →</a></section></div>',
+publications:'<div class="pubHeading"><h1>Publications</h1></div><div class=yearChoices id=years role=group aria-label="Publication year"></div><div class=key><span><b>†</b> Equal contribution</span><span><b>*</b> Corresponding author</span></div><div id=results></div><div class=filters><div class=query><select id=scope aria-label="Search field"><option value=all>All</option><option value=title>Title</option><option value=author>Author</option><option value=journal>Journal</option></select><input type=search id=query aria-label="Search publications" placeholder="Search publications"><button id=clear>Clear</button></div></div>',
+board:'',
+join:'<div lang=ko class=kr><small>Join us / Woo Lab</small><h1>연구실 지원 안내</h1><p>'+intro[0]+'</p>'+link('research','연구 주제')+' &nbsp; '+link('publications','논문 목록')+steps.map(([t,b])=>section(t,b)).join('')+'<a class=btn href="'+grad+'">대학원 홈페이지</a></div>'}
+const sections={
+ team:{pi:['Principal investigator',photo(pi[4],pi[0])+'<h1>'+pi[0]+'</h1><p>'+pi[1]+'</p>'+section('UC San Diego',pi[2])+section('POSTECH',pi[3])+link('publications','Publications')],current:['Current members','<h1>Current members</h1>'+group('Current')],alumni:['Alumni','<h1>Alumni</h1>'+group('Alumni')]},
+ board:{gallery:['Gallery','<h1>Gallery</h1>'+(gallery.length?gallery.map(([src,caption,date])=>'<figure data-entry="photo-'+encodeURIComponent(src)+'"><img loading=lazy src="'+src+'" alt="'+caption+'"><figcaption>'+date+' · '+caption+'</figcaption></figure>').join(''):'<p>Photos coming soon.</p>')],news:['News','<h1>News</h1>'+news.sort((a,b)=>b[0].localeCompare(a[0])).map(([date,type,title,body,url])=>'<article data-entry="news-'+encodeURIComponent(date+title)+'"><small>'+date+' · '+type+'</small><h3>'+(url?'<a href="'+url+'">'+title+'</a>':title)+'</h3>'+body+'</article>').join('')]}}
+function tabs(page,id){
+ const list=sections[page]
+ if(!Object.hasOwn(list,id))id=Object.keys(list)[0]
+ return '<small>'+pages[page]+'</small><div class=tabs>'+Object.entries(list).map(([k,[label]])=>'<a '+(id===k?'aria-current="page"':'')+' href="#'+page+'/'+k+'">'+label+'</a>').join('')+'</div>'+list[id][1]
+}
+function filtered(a,b,scope='all',q=''){
+ const terms=plain(q).trim().split(/\s+/).map(norm)
+ return papers.filter(([y,t,j,d,authors])=>{
+ if(+y<a||+y>b)return false
+ const fields={title:[t],journal:[j],author:authors.map(a=>a[0])}
+ const candidates=fields[scope]||[t,j,d,y,...fields.author]
+ return candidates.some(x=>terms.every(term=>norm(x).includes(term)))||(scope==='all'&&terms.every(term=>candidates.some(x=>norm(x).includes(term))))
+ })
+}
+function years(){
+ const get=id=>document.getElementById(id),bar=get('years')
+ const options=['all',...new Set(papers.map(p=>p[0]))]
+ let active='all'
+ bar.innerHTML=options.map(y=>'<button type=button data-year="'+y+'" aria-pressed="'+(y===active)+'">'+(y==='all'?'All':y)+'</button>').join('')
+ bar.onclick=ev=>{
+ const choice=ev.target.closest('[data-year]')
+ if(!choice)return
+ active=choice.dataset.year
+ for(const btn of bar.querySelectorAll('[data-year]'))btn.setAttribute('aria-pressed',String(btn.dataset.year===active))
+ update()
+ }
+ function update(){
+ const list=filtered(active==='all'?0:+active,active==='all'?9999:+active,get('scope').value,get('query').value)
+
+ get('results').innerHTML=[...new Set(list.map(p=>p[0]))].map(y=>'<section class=year><h2>'+y+'</h2><div>'+list.filter(p=>p[0]===y).map(paper).join('')+'</div></section>').join('')||'<p>No matching publications. Try another keyword or year.</p>'
+ if(currentScope==='publications')decorate(get('results'))
+ }
+ get('results').onclick=ev=>{const button=ev.target.closest('[data-paper]');if(button)showPaper(Number(button.dataset.paper))}
+ get('query').oninput=update
+ get('scope').onchange=update
+ get('clear').onclick=()=>{get('query').value='';get('scope').value='all';update()}
+ update()
+}
+function menu(on){nav.classList.toggle('open',on);btn.setAttribute('aria-expanded',on)}
+btn.onclick=()=>menu(!nav.classList.contains('open'))
+nav.onclick=()=>menu(false)
+function render(){
+opened?.close()
+let [page,id]=(studioRoute||location.hash.slice(1)).split('/')
+if(page==='top'){history.replaceState(null,'','#'+main.dataset.page);scrollTo(0,0);return}
+if(!Object.hasOwn(pages,page))page='home'
+document.title=pages[page]+' · Woo Lab | KENTECH'
+nav.innerHTML=Object.entries(pages).map(([k,v])=>'<a href="#'+k+'" '+(k===page?'class=active aria-current=page':'')+'>'+v+'</a>').join('')
+currentScope='';main.dataset.page=page;main.innerHTML=sections[page]?tabs(page,id):content[page];menu(false)
+if(page==='publications')years()
+if(page==='home')draw()
+decoratePage(page+(sections[page]?'/'+(Object.hasOwn(sections[page],id)?id:Object.keys(sections[page])[0]):''))
+if(id&&document.getElementById(id))document.getElementById(id).scrollIntoView();else scrollTo(0,0)
+}
+window.onhashchange=render
+function draw(){
+const c=document.querySelector('canvas'),g=c.getContext('2d');c.width=1600;c.height=1400;let seed=6;function r(){return (seed=seed*16807%2147483647)/2147483647}
+function cell(x,y,a,s,h){
+g.save();g.translate(x,y);g.rotate(a);g.scale(s,s);
+for(let j=0;j<26;j++){g.beginPath();for(let i=0;i<760;i+=3)g.lineTo(-340-i,Math.sin(i/94+j*.063)*i*.29+i*(j-13)*.009);g.strokeStyle='hsla('+h+',85%,74%,.33)';g.lineWidth=1.6;g.stroke()}
+g.beginPath();g.roundRect(-365,-145,730,290,145);g.fillStyle='#05363b';g.fill();
+for(let i=0;i<49000;i++){let u=r()*2-1,t=r()*6.283,b=r()*440-220;if(r()<.4)b=Math.sign(u)*220+145*u;else u=0;let v=Math.sqrt(1-u*u),k=145*v*(.97+.06*r()),z=Math.cos(t)*v,Y=k*Math.sin(t),l=45-22*Y/145+20*r();g.fillStyle='hsla('+(h+12*r())+',90%,'+l+'%,'+(.13+.65*r())+')';let d=1+3*r();g.fillRect(b,Y,d,d);if(i%19==0&&z>0){g.strokeStyle='hsla('+h+',80%,76%,.42)';g.beginPath();g.moveTo(b,Y);g.quadraticCurveTo(b+u*29-12,Y*1.13,b+u*50-23,Y*(1.14+.26*r()));g.stroke()}}
+g.restore()}
+for(let i=0;i<2300;i++){g.fillStyle='rgba(144,255,217,'+r()*.52+')';g.beginPath();g.arc(r()*1600,r()*1400,r()**4*4+.5,0,7);g.fill()}
+cell(1260,135,.38,.46,177);cell(320,330,-.93,.32,162);cell(1350,1040,-.85,.51,160);cell(855,646,-.65,1.13,165);cell(565,1190,.35,.42,184)
+};window.wooEditor={openPage(route,doi){studioRoute=route;render();studioRoute='';if(doi)showPaper(papers.findIndex(p=>plain(p[3])===doi))},show(route,model){studioRoute=route;layout=model;render()},styleBlock,fonts};render()</script></html>
