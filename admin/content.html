@@ -1,4 +1,4 @@
-<!doctype html><html lang=ko><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Woo Lab · 홈페이지 관리</title>
+<!doctype html><html lang=ko><meta charset=utf-8><meta name=referrer content=no-referrer><meta name=viewport content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Woo Lab · 홈페이지 관리</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#f5f7f8;color:#163337;font:16px/1.55 system-ui,sans-serif}button,input,select,textarea{font:inherit;color:inherit;border:1px solid #ccdad8;border-radius:7px;padding:10px 14px;background:white}button,a,summary{cursor:pointer}a{color:#12665a;text-decoration:none}button:hover,summary:hover{background:#e4f4ee}header,main,.bar{display:flex;align-items:center;gap:12px}header{padding:15px 5%;background:white;position:sticky;top:0;z-index:2;border-bottom:1px solid #dae3e2}strong{font-size:22px}header span{margin-left:auto;font-size:14px;color:#406760}.primary,.primary:hover{background:#076654;color:white}main{align-items:start;margin:40px auto;width:min(92%,1160px);gap:5%}nav{width:200px;display:grid;gap:3px;position:sticky;top:105px}nav button{border:0;text-align:left;background:none;white-space:nowrap}nav .on{background:#d9eee7;color:#09564a;font-weight:bold}section{flex:1;min-width:0}h1{font-size:28px;margin:0 auto 0 0}article,details{background:white;border:1px solid #dde5e4;border-radius:12px;margin:14px 0;padding:20px}summary{font-weight:600;overflow-wrap:anywhere}label{display:block;margin:16px 0;font-weight:600}input,textarea,select{display:block;width:100%;font-weight:400;margin-top:6px}textarea{resize:vertical;min-height:100px}img{display:block;max-height:170px;max-width:100%}.remove{color:#a63333}p{color:#516969}dialog{width:95%;height:94%;border:none;border-radius:12px}iframe{width:100%;height:90%;border:0}dialog::backdrop{background:#132f34aa}small{color:#476c63}#msg{white-space:pre-wrap}button:disabled{opacity:.5}
 @media(max-width:800px){main{display:block;margin:15px auto}nav{display:flex;width:100%;overflow:auto;position:static;margin-bottom:20px}header{flex-wrap:wrap;gap:8px;padding:10px}header span{order:5;width:100%}strong{font-size:17px}button{padding:8px;font-size:14px}h1{font-size:23px}article,details{padding:14px}.bar{flex-wrap:wrap}}
@@ -19,19 +19,54 @@
 .demo{display:flex;gap:15px;align-items:center;overflow-wrap:anywhere;background:#f3f8f6;padding:16px}
 .demo img{max-height:240px;object-fit:contain;margin:auto}.fields input{padding:0;height:36px;accent-color:#076654}
 nav{max-height:calc(100vh - 110px);overflow:auto}
-#sync{border:1px solid #b2cdca;border-radius:16px;padding:24px;max-width:min(90vw,480px);height:auto;color:#153936;background:white;font:15px/1.65 system-ui}#sync::backdrop{background:#14343477}#sync button,#sync a{margin:5px;padding:8px 12px;border:1px solid #c3d4d1;border-radius:7px;color:#18574d}#sync a:not([hidden]){display:inline-block;background:#075c52;color:white}header{flex-wrap:wrap}header a{color:#075c52}#sync h2{margin:0}#sync button:disabled{opacity:.5}</style>
-<header><a href="./"><strong>Woo Lab · __LABEL__</strong></a><a href="visual.html">화면 편집</a><span id=msg role=status>이 브라우저의 초안</span><button id=view>미리보기</button><button class=primary id=save>초안 저장</button><button id=syncBtn>GitHub 반영</button><a href="../" target="_blank" rel="noopener">사이트 보기 ↗</a></header>
-<main><nav></nav><section></section></main><dialog><button id=close>편집으로 돌아가기</button><iframe title="홈페이지 미리보기"></iframe></dialog>
-<dialog id=sync><h2>__LABEL__ 반영</h2><p>지금까지의 수정은 이 브라우저에만 저장됩니다. __NOTICE__</p><p id=syncNote></p><button id=copyDraft>변경 내용 복사</button><a id=editOnGit hidden target="_blank" rel="noopener" href="https://github.com/WooLab-Kentech/WooLab-Kentech.github.io/edit/__TARGET__/content/site.json">GitHub 열기 ↗</a><hr><button onclick="exportDraft()">초안 다운로드</button><button id=discard>초안 삭제</button><button onclick="this.closest('dialog').close()">닫기</button></dialog><script>
+[hidden]{display:none!important}
+#gate{width:min(490px,91%);margin:8vh auto;padding:32px;background:white;border:1px solid #d5e4df;border-radius:17px}
+#gate h1{margin:12px 0}#gate small{letter-spacing:.12em;font-weight:700;color:#076654}
+#gate button{width:100%}#authStatus{color:#9c4529}#gate details{padding:12px;font-size:14px}
+#gate a{text-decoration:underline}header{padding:12px 2%;gap:10px;flex-wrap:wrap}header strong{font-size:18px}header span{margin:0}#msg{margin-left:auto}
+main{width:97%;max-width:2000px;margin:20px auto;display:grid;grid-template-columns:150px minmax(390px,1fr) minmax(390px,1.15fr);gap:16px}
+nav{width:100%;max-height:80vh;overflow:auto}aside{position:sticky;top:94px;height:calc(100dvh - 114px);background:#e5eeeb;border-radius:12px;padding:12px;display:flex;flex-direction:column;align-items:center;gap:10px;overflow:hidden}
+aside div{display:flex;gap:8px;width:100%;align-items:center}aside b{margin-right:auto}
+#live{background:white;width:100%;flex:1;min-height:0;border-radius:6px}#live.narrow{max-width:390px}
+#app .bar{flex-wrap:wrap}#app .authorline{display:flex;flex-wrap:wrap}#app .authorline input:not([type=checkbox]){flex:1;min-width:150px}
+#app .paperform,#app .fields{display:block}#app .proof strong{font-size:inherit;color:#075c52}
+#app #account{font-size:13px}#app article,#app details{min-width:0;overflow-wrap:anywhere}
+#app .record>div{min-width:0}
+@media(max-width:1050px){header{position:static}main{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}nav{grid-column:1/-1;display:flex;overflow:auto;position:static}aside{top:10px;height:88dvh}}
+@media(max-width:760px){main{display:flex;flex-direction:column}nav,section,aside{width:100%}aside{order:-1;position:sticky;top:0;z-index:1;height:39dvh}nav{order:-2}aside button{padding:5px}#gate{padding:22px}#app header span{width:auto}}
+</style>
+<div id=gate>
+<a href="../">← Woo Lab</a>
+<h1>콘텐츠 관리</h1><small>__LABEL__ · __TARGET__</small>
+<p>이 저장소에 쓰기 권한이 있는 GitHub 계정으로 로그인하세요.</p>
+<form id=login autocomplete=off>
+<label>GitHub 저장소 전용 토큰<input type=password id=key required autocomplete=off spellcheck=false placeholder="github_pat_…"></label>
+<button class=primary id=enter>로그인</button><p id=authStatus role=status></p>
+</form>
+<details><summary>처음 로그인하시나요?</summary>
+<p><a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener noreferrer">GitHub에서 토큰 만들기 ↗</a></p>
+<p>Resource owner에서 WooLab-Kentech를 선택하고, Only select repositories에서 WooLab-Kentech.github.io만 지정하세요. Contents에 Read and write 권한을 설정하세요. 짧은 만료 기간을 권장합니다.</p>
+<p>조직 승인이나 멤버 권한이 필요할 수 있습니다. 토큰은 이 탭의 메모리에서만 사용하며 GitHub API에만 전송합니다. 다른 사람과 공유하지 마세요.</p></details>
+<p>__NOTICE__</p></div>
+<div id=app hidden>
+<header><strong>Woo Lab · __LABEL__</strong><span id=account></span>
+<a hidden id=access href="https://github.com/WooLab-Kentech/WooLab-Kentech.github.io/settings/access" target="_blank" rel="noopener noreferrer">권한 관리 ↗</a>
+<span id=msg role=status>콘텐츠 관리</span><button id=save>초안 저장</button><button id=publish class=primary>__LABEL__ 반영</button><button id=leave>로그아웃</button></header>
+<main><nav></nav><section></section>
+<aside><div><b>실시간 미리보기</b><button id=mobile>모바일</button><button id=view>크게 보기</button></div>
+<iframe sandbox="allow-scripts allow-popups" id=live title="실시간 미리보기"></iframe></aside></main>
+<dialog><button id=close>편집으로 돌아가기</button><iframe sandbox="allow-scripts allow-popups" id=large title="확대 미리보기"></iframe></dialog></div>
+<script>
+/*AUTHORS*/
 /*DRAFT*/
-
-let {data,version}={data:structuredClone(initial),version:seed.hash},tab=location.hash==='#papers'?'papers':'home',dirty=false
+function openEditor(initial,publish,ns,revision){
+let data=structuredClone(initial),tab=location.hash==='#papers'?'papers':'home',dirty=false
 const $=s=>document.querySelector(s),msg=$('#msg'),nav=$('nav'),box=$('section')
 for(const paper of data.papers)for(const f of paper[7]||[])if(f[0].startsWith('/figures/'))f[0]='..'+f[0]
 const config={
  home:['홈 · 모집 공고','첫 화면 제목','강조 문구','연구실 소개*','모집 공고*'],
- pi:['교수 소개','이름','직함','UC San Diego*','POSTECH*','사진'],
- members:['구성원','이름','과정 또는 직책','상태','이메일','사진'],
+ pi:['교수 소개','이름','직함','UC San Diego*','POSTECH*','사진','논문 저자 표기 (세미콜론으로 구분)'],
+ members:['구성원','이름','과정 또는 직책','상태','이메일','사진','논문 저자 표기 (세미콜론으로 구분)'],
  templates:['논문 템플릿'],
  papers:['논문','연도','논문 제목','저널','DOI'],
  news:['소식','날짜 (YYYY-MM-DD)','분류','제목','내용*','관련 링크'],
@@ -44,31 +79,69 @@ if(Object.hasOwn(config,location.hash.slice(1)))tab=location.hash.slice(1)
 const single=['home','pi','research','join','contact'],routes={pi:'team',members:'team/current',papers:'publications',templates:'publications',gallery:'board/gallery',news:'board/news',methods:'research',uses:'research',steps:'join',contact:'home'}
 function el(tag,parent,text,cls){let a=document.createElement(tag);if(text)a.textContent=text;if(cls)a.className=cls;parent.append(a);return a}
 function action(parent,text,fn,cls){let b=el('button',parent,text,cls);b.onclick=fn;return b}
-function change(){dirty=true;msg.textContent='저장 전 · 모든 탭의 변경을 함께 저장합니다'}
+function change(){live();dirty=true;msg.textContent='저장 전 · 모든 탭의 변경을 함께 저장합니다'}
 onbeforeunload=ev=>{if(dirty){ev.preventDefault();ev.returnValue=''}}
 function add(v){const row=v||config[tab].slice(1).map(x=>x==='상태'?'Current':'');if(tab==='papers'&&row.length===4)row.push([],'');if(tab==='papers'&&row.length===6)row.push('',[]);data[tab].unshift(row);change();paint(row)}
-async function post(path,body){
- if(path==='/upload')return {json:()=>fileURL(body)}
+function cleanData(){
  const copy=structuredClone(data)
  for(const paper of copy.papers)for(const f of paper[7]||[])if(f[0].startsWith('../figures/'))f[0]=f[0].slice(2)
- validateSite(copy)
- if(path==='/preview')return {text:()=>pageFor(copy)}
- storeDraft(copy)
- return {json:()=>seed.hash}}
+ return copy
+}
+let timer
+function live(){
+ clearTimeout(timer)
+ timer=setTimeout(()=>{
+ const route=routes[tab]||tab
+ const html=pageFor(cleanData(),route)
+ $('#live').srcdoc=html
+ },220)
+}
 async function task(fn){$('main').inert=true;$('header').inert=true;msg.textContent='처리 중…';try{await fn()}catch(e){msg.textContent=e.message;alert(e.message)}finally{$('main').inert=false;$('header').inert=false}}
 async function upload(f){
  const bitmap=await createImageBitmap(f),c=document.createElement('canvas'),scale=Math.min(1,1800/Math.max(bitmap.width,bitmap.height))
  c.width=bitmap.width*scale;c.height=bitmap.height*scale;const ctx=c.getContext('2d');ctx.fillStyle='white';ctx.fillRect(0,0,c.width,c.height);ctx.drawImage(bitmap,0,0,c.width,c.height);bitmap.close()
- return (await post('/upload',await new Promise(r=>c.toBlob(r,'image/jpeg',.84)))).json()}
+ return c.toDataURL('image/jpeg',.84)}
 function picker(parent,multi,done){let a=el('input',parent);a.type='file';a.accept='image/jpeg,image/png,image/webp';a.multiple=multi;a.onchange=()=>task(async()=>{for(const f of [...a.files])done(await upload(f),f.name);change()})}
+function normalizeDOI(value){
+ return value.trim().replace(/^(?:https?:\/\/(?:dx\.)?doi\.org\/|doi:\s*)/i,'').trim()
+}
+function citation(m,doi){
+ const names=(m.author||[]).map(a=>[a.name||[a.given,a.family].filter(Boolean).join(' '),false,false]).filter(a=>a[0])
+ const clean=s=>String(s||'').replace(/<[^>]+>/g,' ').replace(/\s+/g,' ').trim()
+ const year=[m.published,m['published-online'],m['published-print'],m.issued].map(x=>x?.['date-parts']?.[0]?.[0]).find(Boolean)
+ return [String(year||''),clean(m.title?.[0]),clean(m['container-title']?.[0]||m.publisher),m.DOI||doi,names,'',clean(m.abstract),[]]
+}
 function lookup(){
- const article=el('article',box);el('b',article,'DOI로 논문 추가');const input=el('input',article);input.placeholder='10.… 또는 https://doi.org/…';el('p',article,'Crossref에서 제목, 저널, 연도를 가져옵니다.')
- action(article,'정보 불러오기',()=>task(async()=>{
- const doi=input.value.trim().replace(/^https?:\/\/(dx\.)?doi\.org\//i,'')
- if(data.papers.some(r=>r[3].toLowerCase()===doi.toLowerCase()))throw Error('이미 등록된 DOI입니다.')
- try{const m=(await (await fetch('https://api.crossref.org/works/'+encodeURIComponent(doi),{signal:AbortSignal.timeout(12000)})).json()).message
- add([String(m.published['date-parts'][0][0]),m.title[0].replace(/<[^>]+>/g,''),m['container-title'][0],m.DOI,(m.author||[]).map(a=>[a.name||[a.given,a.family].filter(Boolean).join(' '),false,false]),''])}catch{throw Error('불러오지 못했습니다. DOI를 확인하거나 직접 추가해 주세요.')}
- }))}
+ const article=el('article',box);el('b',article,'DOI로 논문 추가')
+ const input=el('input',article);input.placeholder='10.… 또는 https://doi.org/…'
+ const info=el('p',article,'DOI를 입력하면 Crossref에서 서지 정보를 가져와 초안에 추가합니다.')
+ info.role='status'
+ let timer,request
+ const cancel=()=>{clearTimeout(timer);request?.abort()}
+ async function run(){
+   cancel()
+   const doi=normalizeDOI(input.value)
+   if(!/^10\.\d{4,9}\/\S+$/i.test(doi)){info.textContent='전체 DOI를 입력하세요.';return}
+   const exists=id=>data.papers.some(r=>normalizeDOI(r[3]).toLowerCase()===id.toLowerCase())
+   if(exists(doi)){info.textContent='이미 등록된 DOI입니다.';return}
+   const ctrl=request=new AbortController()
+   info.textContent='논문 정보를 찾고 있습니다…'
+   try{
+     const r=await fetch('https://api.crossref.org/works/'+encodeURIComponent(doi),{signal:AbortSignal.any([ctrl.signal,AbortSignal.timeout(15000)])})
+     if(!r.ok)throw Error()
+     const row=citation((await r.json()).message,doi)
+     if(!input.isConnected||tab!=='papers'||ctrl.signal.aborted)return
+     if(exists(row[3])){info.textContent='이미 등록된 DOI입니다.';return}
+     if(!row[1])throw Error()
+     add(row)
+     msg.textContent='초안에 추가됨 · 저자 순서와 교신 및 동등 기여 표시를 확인하세요.'
+   }catch{if(!ctrl.signal.aborted)info.textContent='Crossref에서 읽지 못했습니다. DOI 확인 후 재시도하거나 직접 추가하세요.'}
+ }
+ input.oninput=()=>{cancel();if(input.value.trim())timer=setTimeout(run,850)}
+ input.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();run()}}
+ action(article,'지금 가져오기',run)
+}
+
 function scholarLink(raw){
  try{
  const u=new URL(raw,'https://scholar.google.co.kr')
@@ -142,9 +215,9 @@ function editPaper(row,index,open){
  el('small',preview,'게재 화면 미리보기')
  el('h3',preview,row[1]||'논문 제목')
  const names=el('div',preview)
- authors.forEach(([name,f,c],i)=>{
+ const isMember=labAuthorMatcher(data);authors.forEach(([name,f,c],i)=>{
  if(i)names.append(', ')
- el(keyTitle(name)==='sunghwawoo'?'strong':'span',names,name||'저자명')
+ el(isMember(name)?'strong':'span',names,name||'저자명')
  if(f||c)el('sup',names,(f?'†':'')+(c?'*':''))
  })
  el('p',preview,row[2]+' · '+row[0])
@@ -233,7 +306,9 @@ function templates(){
  }else side.hidden=true
  text.style.flex='1'
  const title=el('b',text,p[1]);title.style.color=vals[2];title.style.fontSize=vals[0]+'px'
- el('div',text,p[4].map(a=>a[0]).join(', ')).style.fontSize=(i?'15':vals[1])+'px'
+ const byline=el('div',text);byline.style.fontSize=(i?'15':vals[1])+'px'
+ const member=labAuthorMatcher(data)
+ p[4].forEach(([name],idx)=>{if(idx)byline.append(', ');el(member(name)?'b':'span',byline,name)})
  el('small',text,p[2]+' · '+p[0]+(i||vals[5]==='yes'?' · '+p[3]:''))
  if(i)el('p',text,p[6]?p[6].slice(0,210)+'…':'초록 미등록').style.fontSize=vals[1]+'px'
  }
@@ -256,18 +331,20 @@ function templates(){
 }
 
 function paint(open){
+ live()
  nav.replaceChildren();box.replaceChildren()
  for(const [k,[name]] of Object.entries(config))action(nav,name,()=>{tab=k;history.replaceState(null,"","#"+k);paint();scrollTo(0,0)},k===tab?'on':'')
  if(tab==='templates')return templates()
  let bar=el('div',box,'','bar'),fixed=single.includes(tab),[title,...labels]=config[tab]
  el('h1',bar,title)
  if(!fixed&&tab!=='gallery')action(bar,'+ 직접 추가',()=>add())
+ if(tab==='members'||tab==='pi')el('p',box,'영문 이름과 추가 표기가 논문 저자명과 일치하면 굵게 표시됩니다. 약칭은 동명이인과 혼동되지 않을 때만 등록하세요.')
  if(tab==='papers'){
  lookup()
  const search=el('input',box);search.placeholder='제목, 저자, 연도, 저널, DOI로 찾기'
  search.oninput=()=>box.querySelectorAll('.record').forEach((el,i)=>el.hidden=!JSON.stringify(data.papers[i]).toLowerCase().includes(search.value.trim().toLowerCase()))
  }
- if(tab==='gallery'){el('p',box,'여러 장을 선택할 수 있습니다. 사진은 선택 즉시 서버에 업로드되고 저장 후 갤러리에 표시됩니다.');picker(box,true,(url,name)=>add([url,name.replace(/\.[^.]+$/,''),'']))}
+ if(tab==='gallery'){el('p',box,'여러 장을 선택할 수 있습니다. 사진은 초안에 포함되며 반영하기 전까지 공개되지 않습니다.');picker(box,true,(url,name)=>add([url,name.replace(/\.[^.]+$/,''),'']))}
  if(!data[tab].length)el('p',box,'아직 등록된 항목이 없습니다.')
  data[tab].forEach((row,i)=>{
  if(tab==='papers')return editPaper(row,i,open)
@@ -278,30 +355,44 @@ function paint(open){
  if(name==='사진'){if(row[j])el('img',wrap).src=row[j];picker(wrap,false,url=>{row[j]=url;paint(row)});if(row[j]&&tab!=='gallery')action(item,'사진 빼기',()=>{row[j]='';change();paint(row)});return}
  let input=el(name==='상태'?'select':name.endsWith('*')?'textarea':'input',wrap)
  if(name==='상태')for(let t of ['Current','Alumni'])el('option',input,t)
- input.value=row[j];input.oninput=()=>{row[j]=input.value;change()}
+ input.value=row[j]||'';input.oninput=()=>{row[j]=input.value;change()}
  })
  if(!fixed){let tools=el('div',item,'','bar')
  if(i>0)action(tools,'위로 이동',()=>{data[tab].splice(i,1);data[tab].splice(i-1,0,row);change();paint(row)})
- action(tools,'항목 삭제',()=>{if(confirm('이 항목을 목록에서 뺄까요? 변경 저장 후 반영됩니다.')){data[tab].splice(i,1);change();paint()}},'remove')}
+ action(tools,'항목 삭제',()=>{if(confirm('이 항목을 목록에서 뺄까요? 공개 반영 시 적용됩니다.')){data[tab].splice(i,1);change();paint()}},'remove')}
  })}
 function submit(preview,popup){return task(async()=>{
+ if(preview){
+ $('#large').srcdoc=pageFor(cleanData(),routes[tab]||tab,popup?.[3])
+ $('dialog').showModal();msg.textContent=dirty?'저장 전':'미리보기';return
+ }
  for(const p of data.papers)p[3]=p[3].trim().replace(/^https?:\/\/(dx\.)?doi\.org\//i,'')
  for(const p of data.papers){
  const issue=!p[1].trim()||!p[2].trim()||!/^\d{4}$/.test(p[0])||!/^10\.\d{4,9}\/\S+$/.test(p[3])?'제목, 연도, 저널, DOI를 확인해 주세요.':p[4].some(a=>!a[0].trim())?'빈 저자명을 입력하거나 삭제해 주세요.':p[4].filter(a=>a[1]).length===1?'동등 기여자는 두 명 이상 선택해 주세요.':p[5]&&!scholarLink(p[5])?'Google Scholar 논문 상세 주소를 확인하거나 비워 주세요.':data.papers.some(q=>p!==q&&p[3].toLowerCase()===q[3].toLowerCase())?'중복된 DOI입니다.':''
  if(issue){tab='papers';paint(p);box.querySelector('.record[open]').scrollIntoView({block:'center'});throw Error(issue)}
  }
- const res=await post(preview?'/preview':'/save',JSON.stringify({data,version}))
- if(preview){
- const frame=$('iframe')
- const html=await res.text()
- frame.onload=()=>{
- const w=frame.contentWindow
- w.wooEditor.openPage(routes[tab]||tab,popup?.[3])
+
+ const copy=cleanData()
+ validateSite(copy)
+ if(JSON.parse(localStorage.getItem(ns)||'null')?.id!==revision)throw Error('다른 탭에서 저장한 초안이 있습니다. 새로고침 후 확인하세요.')
+ if(!popup){
+   const id=crypto.randomUUID()
+   localStorage.setItem(ns,JSON.stringify({id,data:copy}))
+   revision=id;dirty=false;msg.textContent='이 브라우저에 초안 저장됨';return
  }
- frame.srcdoc=html
- if(!$('dialog').open)$('dialog').showModal()
- msg.textContent=dirty?'저장 전':'저장된 내용'}
- else{version=await res.json();dirty=false;msg.textContent='이 브라우저에 저장됨'}})}
-$('#syncBtn').onclick=async()=>{const id=baseline?.id;await submit(false);if(baseline?.id!==id)openSync()}
-$('#view').onclick=()=>submit(true);$('#save').onclick=()=>submit(false);$('#close').onclick=()=>{$('dialog').close()};$('dialog').onclose=()=>{const f=$('iframe');f.onload=null;f.srcdoc=''};paint()
+ if(!confirm(seed.preview?'공유 미리보기에 반영할까요?':'공식 홈페이지에 공개할까요? 공개 저장소에 변경 이력이 남습니다.')){msg.textContent='반영 취소';return}
+ const url=await publish(copy)
+ revision=undefined;dirty=false;msg.textContent='GitHub 저장 완료 · 배포 중 '
+ const a=el('a',msg,'기록 ↗');a.href=url;a.target='_blank';a.rel='noopener'
+})}
+$('#view').onclick=()=>submit(true)
+$('#mobile').onclick=()=>{$('#mobile').textContent=$('#live').classList.toggle('narrow')?'창 너비':'모바일'}
+$('#save').onclick=()=>submit(false)
+$('#publish').onclick=()=>submit(false,true)
+$('#close').onclick=()=>$('dialog').close()
+$('dialog').onclose=()=>{$('#large').srcdoc=''}
+if(revision)msg.textContent='이 브라우저의 초안 복원됨'
+paint()
+}
+start()
 </script></html>

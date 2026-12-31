@@ -1,55 +1,71 @@
 const seed=__SEED__
-const draftKey='woo-lab-admin:'+(seed.preview?'preview:'+seed.branch:'official')+':'+seed.hash
-const loadDraft=()=>JSON.parse(localStorage.getItem(draftKey)||'null')
-let baseline=loadDraft()
-const initial=baseline?.data||seed.data
-const pageFor=d=>{
+const root='https://api.github.com/repos/WooLab-Kentech/WooLab-Kentech.github.io'
+const resource='/contents/content/site.json'
+const elem=id=>document.getElementById(id)
+const draftKey='woo-content:'+seed.branch+':'+(seed.preview?'preview':'live')+':'+seed.hash
+const pageFor=(d,route,doi)=>{
  const safe=x=>JSON.stringify(x).replaceAll('<','\\u003c')
  const clean=structuredClone(d)
  delete clean.layout
- return seed.page.replace('__LAYOUT__',()=>safe(d.layout||{})).replace('__DATA__',()=>safe(clean).replaceAll('"/figures/','"../figures/'))
+ return seed.page.replace('__LAYOUT__',()=>safe(d.layout||{}))
+ .replace('__DATA__',()=>safe(clean).replaceAll('"/figures/','"../figures/'))
+ .replace('</html>',()=>'<script>window.wooEditor.openPage('+safe(route)+','+safe(doi||null)+')<\/script></html>')
 }
 function validateSite(d){
  for(const link of [...d.contact.flatMap(r=>r.slice(3)),...d.news.map(r=>r[4]),...d.papers.map(r=>r[5])])
  if(link&&!/^https:\/\/[^\s<>"\\]+$/i.test(link))throw Error('외부 링크에 https:// 주소를 입력하세요.')
- for(const b of Object.values(d.layout||{})){
- if(b.href&&!/^(?:https?:\/\/|mailto:|tel:|#|\/(?!\/))[^\s<>"\\]+$/i.test(b.href))throw Error('잘못된 링크입니다.')
- }
-}
-function storeDraft(d){
- validateSite(d)
- if(loadDraft()?.id!==baseline?.id)throw Error('다른 탭에서 저장했어요. 새로고침 후 다시 편집해 주세요.')
- const next={id:crypto.randomUUID(),data:d}
- try{localStorage.setItem(draftKey,JSON.stringify(next))}catch{throw Error('브라우저 저장 공간이 부족합니다. 이미지 크기를 줄여 주세요.')}
- baseline=next
 }
 function fileURL(blob){return new Promise((resolve,reject)=>{const reader=new FileReader();reader.onload=()=>resolve(reader.result);reader.onerror=reject;reader.readAsDataURL(blob)})}
-function exportDraft(){
- const file=new Blob([JSON.stringify(loadDraft()?.data||seed.data,null,2)+'\n'],{type:'application/json'})
- const a=document.createElement('a');a.href=URL.createObjectURL(file);a.download='site.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000)
-}
-function openSync(){
- const dialog=document.getElementById('sync')
- dialog.showModal()
- const copy=document.getElementById('copyDraft'),note=document.getElementById('syncNote')
- const payload=JSON.stringify(loadDraft()?.data||seed.data,null,2)+'\n'
- copy.disabled=true
- document.getElementById('editOnGit').hidden=true
- if(seed.preview&&seed.branch==='main'){note.textContent='아직 개편 브랜치가 없습니다. 공식 수정은 공식 Admin을 이용하세요.';return}
- note.textContent=seed.branch+' 버전 확인 중…'
- fetch('https://api.github.com/repos/WooLab-Kentech/WooLab-Kentech.github.io/contents/content/site.json?ref='+encodeURIComponent(seed.branch),{cache:'no-store',signal:AbortSignal.timeout(10000)}).then(r=>r.json()).then(meta=>{
- if(meta.sha!==seed.hash)throw Error('버전을 확인할 수 없거나 다른 변경이 있어요. 먼저 초안을 다운로드하고 최신 미리보기를 확인하세요.')
- if(new Blob([payload]).size>950000)throw Error('온라인 편집에 큰 파일입니다. 초안을 다운로드해 이 대화에 첨부해 주세요.')
- note.textContent='GitHub에서 파일 내용을 Ctrl+A → Ctrl+V로 교체한 후 Commit changes를 눌러 '+seed.branch+'에 저장하세요. 공개 저장소이므로 개인정보는 제외하세요.'
- copy.disabled=false
- }).catch(e=>note.textContent=e.message)
- copy.onclick=async()=>{
- try{await navigator.clipboard.writeText(payload)
- document.getElementById('editOnGit').hidden=false;copy.textContent='복사 완료 · 다시 복사'
- }catch{note.textContent='클립보드 접근이 제한됐어요. 파일을 다운로드하세요.'}
+async function start(){
+ let token='',session=0
+ const key=elem('key'),status=elem('authStatus')
+ const request=async(url,method='GET',body)=>{
+   if(!token)throw Error('다시 로그인해 주세요.')
+   const r=await fetch(url,{method,headers:{Accept:'application/vnd.github+json',Authorization:'Bearer '+token,...(body?{'Content-Type':'application/json'}:{})},credentials:'omit',redirect:'error',referrerPolicy:'no-referrer',cache:'no-store',signal:AbortSignal.timeout(30000),body:body?JSON.stringify(body):undefined})
+   if(r.status===409||r.status===422)throw Error('다른 변경 또는 브랜치 규칙과 충돌합니다. 초안을 내보낸 뒤 새로고침하세요.')
+   if(!r.ok)throw Error('GitHub 인증 또는 권한 확인 실패 ('+r.status+'). 토큰 만료일과 저장소 접근 범위를 확인하세요.')
+   return r.json()
+ }
+ const auth=async()=>{
+   const [user,repo]=await Promise.all([request('https://api.github.com/user'),request(root)])
+   if(!repo.permissions?.push)throw Error('이 저장소의 쓰기 권한이 필요합니다.')
+   return {login:user.login,id:user.id,admin:!!repo.permissions.admin}
+ }
+ elem('login').onsubmit=async e=>{
+   e.preventDefault()
+   if(!key.value.trim().startsWith('github_pat_')){status.textContent='이 저장소 전용 fine-grained 토큰을 사용하세요.';return}
+   token=key.value.trim();key.value=''
+   elem('enter').disabled=true;status.textContent='GitHub 권한 확인 중…'
+   try{
+     const user=await auth()
+     const ns=draftKey+':'+user.id
+     const baseline=JSON.parse(localStorage.getItem(ns)||'null')
+     const publish=async d=>{
+       if(seed.preview&&seed.branch==='main')throw Error('개편 브랜치가 없어 초안만 저장할 수 있습니다.')
+       const current=await auth()
+       if(current.id!==user.id)throw Error('계정 변경을 확인하세요.')
+       const file=await request(root+resource+'?ref='+encodeURIComponent(seed.branch))
+       if(file.sha!==seed.hash)throw Error('원본이 변경됐습니다. 초안을 내보낸 뒤 최신 페이지에서 다시 확인하세요.')
+       const blob=new Blob([JSON.stringify(d,null,2)+'\n'],{type:'application/json'})
+       if(blob.size>4500000)throw Error('파일이 너무 큽니다. 업로드할 이미지를 줄여 주세요.')
+       const content=(await fileURL(blob)).split(',')[1]
+       const result=await request(root+resource,'PUT',{branch:seed.branch,sha:file.sha,content,message:'Update Woo Lab content via Admin'})
+       seed.hash=result.content.sha
+       localStorage.removeItem(ns)
+       return result.commit.html_url
+     }
+     elem('account').textContent=user.login+' · '+(user.admin?'관리자':'편집자')
+     elem('access').hidden=!user.admin
+     elem('publish').disabled=seed.preview&&seed.branch==='main'
+     elem('gate').hidden=true;elem('app').hidden=false
+     function logout(){token='';location.reload()}
+     elem('leave').onclick=()=>{if(confirm('저장하지 않은 변경을 닫고 로그아웃할까요?')){window.onbeforeunload=null;logout()}}
+     window.addEventListener('pagehide',()=>{token='';elem('app').hidden=true})
+     window.addEventListener('pageshow',e=>{if(e.persisted)logout()})
+     const renew=()=>{clearTimeout(session);session=setTimeout(()=>{token='';elem('publish').disabled=true;elem('account').textContent='세션 만료 · 초안 저장 후 새로고침'},1800000)}
+     for(const ev of ['input','pointerdown'])document.addEventListener(ev,renew)
+     renew()
+     openEditor(baseline?.data||seed.data,publish,ns,baseline?.id)
+   }catch(error){token='';status.textContent=error.message;elem('enter').disabled=false;elem('gate').hidden=false;elem('app').hidden=true}
  }
 }
-document.getElementById('discard').onclick=()=>{
- if(confirm('이 브라우저에 저장한 화면 및 콘텐츠 초안을 모두 삭제할까요?')){localStorage.removeItem(draftKey);location.reload()}
-}
-window.addEventListener('pageshow',e=>{if(e.persisted&&loadDraft()?.id!==baseline?.id)location.reload()})

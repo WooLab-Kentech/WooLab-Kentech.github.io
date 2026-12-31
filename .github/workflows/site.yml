@@ -13,4 +13,4 @@ jobs:
       - uses: actions/checkout@v6
         with:
           persist-credentials: false
-      - run: node scripts/build.mjs && node scripts/build.mjs --preview
+      - run: node scripts/build.mjs && node tests/admin.mjs && node scripts/build.mjs --preview && node tests/admin.mjs

@@ -48,7 +48,7 @@ jobs:
           mv official/dist site
           mv preview/dist site/preview
           for dir in site site/preview; do
-            for file in index.html admin/index.html admin/visual.html admin/content.html; do
+            for file in index.html admin/index.html; do
               test -s "$dir/$file"
             done
           done
