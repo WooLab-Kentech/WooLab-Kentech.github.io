@@ -1,0 +1,79 @@
+name: Publish Woo Lab Pages
+on:
+  workflow_run:
+    workflows: ['Woo Lab website']
+    types: [completed]
+    branches: [main, develop]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: woolab-pages
+  cancel-in-progress: false
+jobs:
+  assemble:
+    if: >-
+      github.ref == 'refs/heads/main' &&
+      (github.event_name == 'workflow_dispatch' ||
+      (github.event.workflow_run.event == 'push' &&
+      github.event.workflow_run.head_repository.full_name == github.repository &&
+      github.event.workflow_run.conclusion == 'success'))
+    runs-on: ubuntu-latest
+    outputs:
+      production: ${{ steps.bundle.outputs.production }}
+      version: ${{ steps.bundle.outputs.version }}
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: refs/heads/main
+          path: official
+          persist-credentials: false
+      - uses: actions/checkout@v6
+        with:
+          ref: refs/heads/develop
+          path: preview
+          persist-credentials: false
+      - id: bundle
+        run: |
+          set -euo pipefail
+          node official/scripts/build.mjs
+          node preview/scripts/build.mjs --preview
+          mv official/dist site
+          mv preview/dist site/preview
+          test -s site/index.html && test -s site/preview/index.html
+          echo "production=$(git -C official rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+          version=$(cat official/VERSION)
+          [[ "$version" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+          echo "Official $(git -C official rev-parse HEAD) / Preview $(git -C preview rev-parse HEAD)" >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: site
+  deploy:
+    needs: assemble
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.release.outputs.page_url }}
+    steps:
+      - id: release
+        uses: actions/deploy-pages@v4
+  tag:
+    needs: [assemble, deploy]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Preserve existing version tags
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ needs.assemble.outputs.version }}
+          SHA: ${{ needs.assemble.outputs.production }}
+        run: |
+          set -euo pipefail
+          if ! gh api "repos/$GITHUB_REPOSITORY/git/ref/tags/$VERSION" >/dev/null; then
+            gh api -X POST "repos/$GITHUB_REPOSITORY/git/refs" -f ref="refs/tags/$VERSION" -f sha="$SHA"
+          fi
