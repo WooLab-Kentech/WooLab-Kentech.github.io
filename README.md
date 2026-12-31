@@ -1,30 +1,21 @@
 # Woo Lab · KENTECH
 
-[공식 홈페이지](https://woolab-kentech.github.io/) · [미리보기](https://woolab-kentech.github.io/preview/) · [배포 기록](https://github.com/WooLab-Kentech/WooLab-Kentech.github.io/actions) · [버전](https://github.com/WooLab-Kentech/WooLab-Kentech.github.io/tags)
+[공식 홈페이지](https://woolab-kentech.github.io/) · [Admin](https://woolab-kentech.github.io/admin/) · [미리보기](https://woolab-kentech.github.io/preview/) · [버전](https://github.com/WooLab-Kentech/WooLab-Kentech.github.io/tags)
 
-## 수정 순서
+## 일상적인 편집
 
-1. 일반 수정은 [develop](https://github.com/WooLab-Kentech/WooLab-Kentech.github.io/tree/develop)에서 시작합니다. 큰 개편은 develop에서 feature/작업명 브랜치를 만듭니다.
-2. feature 브랜치는 빌드만 검사합니다. 검토 후 develop으로 병합하면 미리보기가 갱신됩니다. 미리보기는 공개 주소이며 활성 탭에서 20초마다 새 버전을 확인합니다.
-3. 공식 반영 요청이 있을 때만 develop에서 main으로 [변경 내역](https://github.com/WooLab-Kentech/WooLab-Kentech.github.io/compare/main...develop)을 검토한 뒤 병합합니다. 주요 버전은 병합 전에 VERSION을 올립니다. main 배포 작업에서 새 버전 태그를 생성하며 기존 태그는 유지합니다.
-4. GitHub Actions가 main을 루트에, develop을 /preview/에 빌드하여 하나의 GitHub Pages 배포로 게시합니다. 배포 전용 브랜치는 사용하지 않습니다. Actions에서 Publish Woo Lab Pages를 main 기준으로 수동 실행하면 두 화면을 다시 배포합니다.
+공식 홈페이지 하단의 Admin에서 화면 편집 또는 콘텐츠 관리를 선택합니다. 초안 저장은 해당 브라우저에만 적용됩니다. 두 화면을 오갈 때 먼저 저장하세요. GitHub 반영을 누르고 변경 내용을 복사한 뒤 GitHub 열기에서 파일 편집 영역을 전체 선택해 붙여넣고 커밋합니다. main에 커밋하면 공식 홈페이지가 바뀝니다. 관리자 화면과 저장소는 공개되며 실제 저장에는 GitHub 쓰기 권한이 필요합니다.
 
-## 파일 안내
+## 큰 개편
 
-|경로|역할|
-|---|---|
-|content/site.json|구성원, 논문, 연구 소개, 소식, 연락처|
-|figures/|논문 그림|
-|src/public.html|페이지 구조, 스타일, 메뉴와 상호작용|
-|src/layout.js|배치와 표시 방식|
-|scripts/build.mjs|공식 또는 미리보기 페이지 생성|
-|scripts/refresh.js|미리보기 자동 갱신|
-|.github/workflows/site.yml|브랜치와 PR 빌드 검사|
-|.github/workflows/pages.yml|공식 및 미리보기 통합 배포, 버전 태그 생성|
-|VERSION|주요 버전 번호|
+- main은 현재 공식 소스입니다. develop은 사용하지 않습니다. 버전 태그는 과거의 고정된 기준점입니다.
+- 현재 main에서 preview-v0.2 같은 브랜치를 만들면 최근 콘텐츠까지 이어집니다. 과거 시점이 필요하다면 태그를 기준으로 시작하고 그 뒤의 콘텐츠 변경도 확인하세요.
+- preview-v숫자.숫자 또는 preview-v숫자.숫자.숫자 중 가장 높은 버전으로 /preview/가 빌드됩니다. 해당 브랜치가 없으면 main을 표시하며 미리보기 편집기는 초안만 허용합니다. 개편 중에는 /preview/admin/에서 작업하세요.
+- 승인 후 VERSION을 갱신하고 main에 병합합니다. 기존 태그는 이동하지 않습니다. 개편 브랜치를 삭제한 뒤 Actions → Publish Woo Lab Pages → Run workflow에서 main으로 재배포하면 미리보기가 공식 버전을 따릅니다.
 
-Node.js 22 이상에서 `node scripts/build.mjs --preview` 또는 `node scripts/build.mjs`를 실행하고 dist/index.html을 확인합니다. 빌드할 때 dist가 교체됩니다.
+## 파일
 
-## 복구
-
-develop에서 복구 브랜치를 만든 뒤 예전 디자인만 가져오려면 `git restore --source=v0.1.0 -- src`를 사용합니다. content와 figures는 유지됩니다. 데이터 형식 호환성을 확인하고 미리보기 검토 후 공식 반영합니다. 전체 복구 시에는 원하는 커밋에서 콘텐츠와 그림도 함께 복원하고 새 커밋을 남깁니다.
+- content/site.json에 콘텐츠와 화면 배치, figures/에 이미지가 있습니다.
+- src/public.html과 src/layout.js는 화면, admin/은 편집기입니다.
+- node scripts/build.mjs 또는 node scripts/build.mjs --preview 로 빌드합니다. dist는 다시 생성됩니다.
+- .github/workflows/site.yml은 검사, pages.yml은 공식 및 미리보기 통합 배포를 담당합니다.

@@ -3,7 +3,7 @@ on:
   workflow_run:
     workflows: ['Woo Lab website']
     types: [completed]
-    branches: [main, develop]
+    branches: [main, 'preview-v*']
   workflow_dispatch:
 permissions:
   contents: read
@@ -28,22 +28,33 @@ jobs:
           ref: refs/heads/main
           path: official
           persist-credentials: false
+      - id: target
+        name: Select latest version preview or mirror main
+        run: |
+          set -euo pipefail
+          refs=$(git ls-remote --heads "https://github.com/$GITHUB_REPOSITORY.git" 'refs/heads/preview-v*')
+          branch=$(printf '%s\n' "$refs" | awk '{print $2}' | sed -nE 's|^refs/heads/(preview-v[0-9]+\.[0-9]+(\.[0-9]+)?)$|\1|p' | sort -V | tail -1)
+          echo "branch=${branch:-main}" >> "$GITHUB_OUTPUT"
       - uses: actions/checkout@v6
         with:
-          ref: refs/heads/develop
+          ref: refs/heads/${{ steps.target.outputs.branch }}
           path: preview
           persist-credentials: false
       - id: bundle
         run: |
           set -euo pipefail
           node official/scripts/build.mjs
-          node preview/scripts/build.mjs --preview
+          PREVIEW_BRANCH="${{ steps.target.outputs.branch }}" node preview/scripts/build.mjs --preview
           mv official/dist site
           mv preview/dist site/preview
-          test -s site/index.html && test -s site/preview/index.html
+          for dir in site site/preview; do
+            for file in index.html admin/index.html admin/visual.html admin/content.html; do
+              test -s "$dir/$file"
+            done
+          done
           echo "production=$(git -C official rev-parse HEAD)" >> "$GITHUB_OUTPUT"
           version=$(cat official/VERSION)
-          [[ "$version" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          [[ "$version" =~ ^v[0-9]+\.[0-9]+(\.[0-9]+)?$ ]]
           echo "version=$version" >> "$GITHUB_OUTPUT"
           echo "Official $(git -C official rev-parse HEAD) / Preview $(git -C preview rev-parse HEAD)" >> "$GITHUB_STEP_SUMMARY"
       - uses: actions/upload-pages-artifact@v4

@@ -1,9 +1,9 @@
 name: Woo Lab website
 on:
   push:
-    branches: [main, develop, 'feature/**']
+    branches: [main, 'preview-v*', 'feature/**']
   pull_request:
-    branches: [main, develop]
+    branches: [main, 'preview-v*']
 permissions:
   contents: read
 jobs:
